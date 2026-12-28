@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="250" viewBox="0 0 40 250">
+  <!-- Minute hand. Points up and pivots at (20, 190). Every layer is white and gets tinted by the watch face. -->
+  <g id="body" fill="#fff">
+    <path d="M20.2 5 C21.8 14 24.2 23 25 32 C25.7 95 26.3 165 26.8 233 L13.3 233 C13.8 165 14.3 95 15.2 32 C16 23 18.7 14 20.2 5 Z"/>
+    <path d="M5.5 233.5 C14 231 26 231.2 34.7 233.3 C37.6 234.3 37.5 241.5 34.4 242.7 C25 245 14.5 244.9 5.8 242.8 C2.7 241.7 2.6 234.5 5.5 233.5 Z"/>
+  </g>
+  <g id="shade" fill="#fff">
+    <path d="M22.5 34 C23 100 23.3 170 23 233 L26.8 233 L25 32 Z"/>
+    <path d="M22 243.5 C28 241 33 239 36 235 C37 238 36.5 241.8 34.4 242.7 C31 243.6 26 244 22 243.5 Z"/>
+    <g>
+      <circle cx="19.6" cy="127.3" r="0.8"/>
+      <circle cx="19.7" cy="35.6" r="0.63"/>
+      <circle cx="21.6" cy="139.8" r="0.72"/>
+      <circle cx="23.4" cy="166.0" r="0.85"/>
+      <circle cx="20.8" cy="94.5" r="0.54"/>
+      <circle cx="22.4" cy="208.9" r="0.61"/>
+      <circle cx="19.5" cy="68.9" r="0.71"/>
+      <circle cx="21.2" cy="193.0" r="0.51"/>
+      <circle cx="22.7" cy="106.0" r="0.62"/>
+      <circle cx="20.6" cy="142.2" r="0.88"/>
+      <circle cx="22.1" cy="202.8" r="0.73"/>
+      <circle cx="22.0" cy="206.7" r="0.63"/>
+      <circle cx="20.0" cy="58.2" r="0.83"/>
+      <circle cx="21.2" cy="62.0" r="0.84"/>
+      <circle cx="21.4" cy="104.7" r="0.77"/>
+      <circle cx="19.5" cy="46.7" r="0.78"/>
+      <circle cx="20.8" cy="40.4" r="0.51"/>
+      <circle cx="19.6" cy="131.7" r="0.7"/>
+      <circle cx="23.7" cy="89.7" r="0.79"/>
+      <circle cx="20.3" cy="91.7" r="0.89"/>
+      <circle cx="19.7" cy="137.6" r="0.82"/>
+      <circle cx="19.8" cy="217.9" r="0.67"/>
+      <circle cx="19.8" cy="118.2" r="0.63"/>
+      <circle cx="22.8" cy="60.8" r="0.55"/>
+      <circle cx="23.6" cy="76.7" r="0.48"/>
+      <circle cx="21.4" cy="206.7" r="0.82"/>
+      <circle cx="21.7" cy="94.7" r="0.71"/>
+      <circle cx="21.6" cy="84.6" r="0.84"/>
+      <circle cx="21.1" cy="94.1" r="0.73"/>
+      <circle cx="21.4" cy="137.3" r="0.75"/>
+      <circle cx="19.5" cy="209.6" r="0.56"/>
+      <circle cx="20.3" cy="83.4" r="0.75"/>
+      <circle cx="19.7" cy="109.4" r="0.74"/>
+      <circle cx="21.4" cy="155.6" r="0.87"/>
+      <circle cx="20.7" cy="144.4" r="0.87"/>
+      <circle cx="19.9" cy="130.0" r="0.71"/>
+      <circle cx="22.4" cy="142.1" r="0.5"/>
+      <circle cx="19.6" cy="214.7" r="0.79"/>
+      <circle cx="19.7" cy="42.0" r="0.79"/>
+      <circle cx="19.9" cy="167.6" r="0.73"/>
+      <circle cx="20.6" cy="153.2" r="0.63"/>
+      <circle cx="22.5" cy="54.7" r="0.82"/>
+      <circle cx="19.5" cy="108.5" r="0.48"/>
+      <circle cx="19.5" cy="83.2" r="0.53"/>
+      <circle cx="23.5" cy="63.4" r="0.75"/>
+      <circle cx="21.8" cy="164.7" r="0.66"/>
+      <circle cx="22.9" cy="172.4" r="0.88"/>
+      <circle cx="19.8" cy="116.6" r="0.61"/>
+      <circle cx="20.0" cy="92.6" r="0.72"/>
+      <circle cx="20.7" cy="225.6" r="0.48"/>
+      <circle cx="23.2" cy="87.5" r="0.59"/>
+      <circle cx="20.5" cy="63.2" r="0.56"/>
+      <circle cx="22.8" cy="85.5" r="0.56"/>
+      <circle cx="22.2" cy="124.0" r="0.82"/>
+      <circle cx="20.0" cy="218.1" r="0.8"/>
+      <circle cx="22.9" cy="225.6" r="0.74"/>
+      <circle cx="20.0" cy="160.8" r="0.63"/>
+      <circle cx="20.0" cy="44.4" r="0.6"/>
+      <circle cx="19.7" cy="51.2" r="0.83"/>
+      <circle cx="19.6" cy="70.9" r="0.66"/>
+      <circle cx="19.5" cy="201.2" r="0.8"/>
+      <circle cx="19.5" cy="50.4" r="0.76"/>
+      <circle cx="20.0" cy="178.7" r="0.61"/>
+      <circle cx="23.7" cy="86.3" r="0.84"/>
+      <circle cx="19.5" cy="106.7" r="0.88"/>
+      <circle cx="21.6" cy="111.6" r="0.52"/>
+      <circle cx="19.6" cy="214.7" r="0.67"/>
+      <circle cx="19.7" cy="81.1" r="0.88"/>
+      <circle cx="21.0" cy="187.0" r="0.77"/>
+      <circle cx="21.9" cy="109.8" r="0.65"/>
+      <circle cx="19.5" cy="138.9" r="0.64"/>
+      <circle cx="23.1" cy="92.0" r="0.82"/>
+      <circle cx="21.3" cy="214.7" r="0.57"/>
+      <circle cx="19.5" cy="172.5" r="0.86"/>
+      <circle cx="23.3" cy="165.8" r="0.55"/>
+      <circle cx="23.1" cy="95.4" r="0.61"/>
+      <circle cx="20.0" cy="32.1" r="0.61"/>
+      <circle cx="22.6" cy="164.5" r="0.87"/>
+      <circle cx="23.0" cy="155.8" r="0.86"/>
+      <circle cx="21.4" cy="135.4" r="0.49"/>
+      <circle cx="20.4" cy="195.5" r="0.61"/>
+      <circle cx="19.8" cy="97.0" r="0.65"/>
+      <circle cx="19.7" cy="65.0" r="0.63"/>
+      <circle cx="19.6" cy="194.7" r="0.73"/>
+      <circle cx="19.5" cy="69.4" r="0.85"/>
+      <circle cx="23.6" cy="153.8" r="0.86"/>
+      <circle cx="21.2" cy="110.3" r="0.67"/>
+      <circle cx="21.1" cy="48.5" r="0.55"/>
+      <circle cx="20.0" cy="34.6" r="0.79"/>
+      <circle cx="21.2" cy="101.0" r="0.57"/>
+      <circle cx="21.0" cy="111.2" r="0.79"/>
+      <circle cx="22.5" cy="68.8" r="0.59"/>
+      <circle cx="19.5" cy="175.4" r="0.65"/>
+      <circle cx="20.8" cy="89.3" r="0.6"/>
+      <circle cx="19.7" cy="77.0" r="0.55"/>
+      <circle cx="20.0" cy="93.5" r="0.49"/>
+      <circle cx="19.5" cy="222.4" r="0.87"/>
+      <circle cx="20.3" cy="158.2" r="0.82"/>
+      <circle cx="19.9" cy="109.5" r="0.67"/>
+      <circle cx="23.1" cy="151.9" r="0.5"/>
+      <circle cx="23.7" cy="156.8" r="0.57"/>
+      <circle cx="20.6" cy="216.6" r="0.62"/>
+      <circle cx="20.3" cy="113.7" r="0.83"/>
+      <circle cx="21.5" cy="204.1" r="0.72"/>
+      <circle cx="21.4" cy="100.2" r="0.64"/>
+      <circle cx="20.7" cy="140.7" r="0.88"/>
+      <circle cx="19.6" cy="169.7" r="0.64"/>
+      <circle cx="20.2" cy="201.0" r="0.75"/>
+      <circle cx="21.8" cy="100.2" r="0.88"/>
+      <circle cx="19.9" cy="37.7" r="0.5"/>
+      <circle cx="19.5" cy="217.6" r="0.82"/>
+      <circle cx="19.5" cy="179.1" r="0.75"/>
+      <circle cx="22.2" cy="104.5" r="0.55"/>
+      <circle cx="22.7" cy="105.7" r="0.57"/>
+      <circle cx="20.0" cy="178.5" r="0.74"/>
+      <circle cx="19.8" cy="123.9" r="0.52"/>
+      <circle cx="22.6" cy="115.8" r="0.47"/>
+      <circle cx="20.3" cy="99.2" r="0.72"/>
+      <circle cx="23.4" cy="165.5" r="0.77"/>
+      <circle cx="22.5" cy="61.6" r="0.78"/>
+    </g>
+  </g>
+  <g id="line" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.2 5 C21.8 14 24.2 23 25 32 C25.7 95 26.3 165 26.8 233 L13.3 233 C13.8 165 14.3 95 15.2 32 C16 23 18.7 14 20.2 5 Z"/>
+    <path d="M5.5 233.5 C14 231 26 231.2 34.7 233.3 C37.6 234.3 37.5 241.5 34.4 242.7 C25 245 14.5 244.9 5.8 242.8 C2.7 241.7 2.6 234.5 5.5 233.5 Z"/>
+    <path d="M15.5 214 L20.5 215.5 M15.3 221 L22 222.5" stroke-width="2"/>
+  </g>
+</svg>
