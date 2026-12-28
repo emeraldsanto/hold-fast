@@ -1,17 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">
   <!-- The nautical star at 12. -->
-  <g transform="translate(-201 -8)">
-    <g fill="#F3E6C4" stroke="#F3E6C4" stroke-width="8" stroke-linejoin="round">
-      <path d="M225 13 L229.7 25.5 L243.1 26.1 L232.6 34.5 L236.2 47.4 L225 40 L213.8 47.4 L217.4 34.5 L206.9 26.1 L220.3 25.5 Z"/>
-    </g>
-    <g fill="#D5341F">
-      <path d="M225 13 L229.7 25.5 L243.1 26.1 L232.6 34.5 L236.2 47.4 L225 40 L213.8 47.4 L217.4 34.5 L206.9 26.1 L220.3 25.5 Z"/>
-    </g>
-    <g fill="#14203C">
-      <path d="M225 32 L225 13 L229.7 25.5 Z M225 32 L243.1 26.1 L232.6 34.5 Z M225 32 L236.2 47.4 L225 40 Z M225 32 L213.8 47.4 L217.4 34.5 Z M225 32 L206.9 26.1 L220.3 25.5 Z"/>
-    </g>
-    <g fill="none" stroke="#14110F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M225 13 L229.7 25.5 L243.1 26.1 L232.6 34.5 L236.2 47.4 L225 40 L213.8 47.4 L217.4 34.5 L206.9 26.1 L220.3 25.5 Z"/>
-    </g>
+  <defs>
+    <radialGradient id="s" gradientUnits="userSpaceOnUse" cx="28" cy="28" r="8"><stop offset="0" stop-color="#221E1B" stop-opacity="0.6"/><stop offset="1" stop-color="#221E1B" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g>
+    <g fill="#F0E2C6" stroke="#F0E2C6" stroke-width="8" stroke-linejoin="round"><path d="M28.0 7.0 L33.3 20.7 L48.0 21.5 L36.6 30.8 L40.3 45.0 L28.0 37.0 L15.7 45.0 L19.4 30.8 L8.0 21.5 L22.7 20.7 Z"/></g>
+    <path d="M28.0 7.0 L33.3 20.7 L48.0 21.5 L36.6 30.8 L40.3 45.0 L28.0 37.0 L15.7 45.0 L19.4 30.8 L8.0 21.5 L22.7 20.7 Z" fill="#CC2A14"/>
+    <path d="M28 28 L28.0 7.0 L22.7 20.7 Z M28 28 L48.0 21.5 L33.3 20.7 Z M28 28 L40.3 45.0 L36.6 30.8 Z M28 28 L15.7 45.0 L28.0 37.0 Z M28 28 L8.0 21.5 L19.4 30.8 Z" fill="url(#s)"/>
+    <path d="M28 28 L28.0 7.0 L33.3 20.7 Z M28 28 L48.0 21.5 L36.6 30.8 Z M28 28 L40.3 45.0 L28.0 37.0 Z M28 28 L15.7 45.0 L19.4 30.8 Z M28 28 L8.0 21.5 L22.7 20.7 Z" fill="#221E1B"/>
+    <g fill="none" stroke="#14110F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28.0 7.0 L33.3 20.7 L48.0 21.5 L36.6 30.8 L40.3 45.0 L28.0 37.0 L15.7 45.0 L19.4 30.8 L8.0 21.5 L22.7 20.7 Z"/></g>
   </g>
 </svg>

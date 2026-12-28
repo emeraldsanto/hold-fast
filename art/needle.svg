@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="282" viewBox="0 0 24 282">
   <!-- Second hand: a tattoo needle with its loop as the counterweight. Points up and pivots at (12, 205). -->
-  <g fill="none" stroke="#D5341F" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#CC2A14" stroke-linecap="round" stroke-linejoin="round">
     <path d="M12 5 L12 28" stroke-width="1.6"/>
     <path d="M12 26 L12 256" stroke-width="2.6"/>
     <path d="M12 256 C5 259 5 274 12 275.500 C19 274 19 259 12 256 Z" stroke-width="2.4"/>

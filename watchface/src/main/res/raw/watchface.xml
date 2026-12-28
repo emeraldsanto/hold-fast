@@ -3,7 +3,7 @@
     Hold Fast. Every image is white and tinted here. See scripts/render-art.sh for how the layers are made.
 
     Paper colours, in order: 0 ground, 1 hour marks and text, 2 bare paper inside the drawings.
-    Ink colours, in order: 0 yellow, 1 red, 2 green, 3 shading. A transparent ink leaves bare paper.
+    Ink colours, in order: 0 gold, 1 red, 2 green, 3 steel. A transparent ink leaves bare paper.
 
     The staggered offsets on the ambient variants make waking look like a tattoo going on: linework,
     then shading, then colour. The hands always show the right time while that happens.
@@ -14,16 +14,17 @@
 
     <UserConfigurations>
         <ColorConfiguration id="paper" displayName="paper" defaultValue="flash">
-            <ColorOption id="flash" displayName="paper_flash" colors="#F3E6C4 #14110F #F3E6C4" />
-            <ColorOption id="shellac" displayName="paper_shellac" colors="#E9C868 #14110F #E9C868" />
+            <ColorOption id="flash" displayName="paper_flash" colors="#F0E2C6 #14110F #F0E2C6" />
+            <ColorOption id="shellac" displayName="paper_shellac" colors="#E6BF62 #14110F #E6BF62" />
             <ColorOption id="midnight" displayName="paper_midnight" colors="#000000 #EADBB5 #EADBB5" />
         </ColorConfiguration>
         <ColorConfiguration id="ink" displayName="ink" defaultValue="colour">
-            <ColorOption id="colour" displayName="ink_colour" colors="#F4C21C #D5341F #1E7044 #14203C" />
-            <ColorOption id="black_and_red" displayName="ink_black_and_red" colors="#00FFFFFF #D5341F #4A4742 #14110F" />
-            <ColorOption id="black" displayName="ink_black" colors="#00FFFFFF #8A857B #4A4742 #14110F" />
+            <ColorOption id="colour" displayName="ink_colour" colors="#DB9E35 #CC2A14 #5B8238 #8F9484" />
+            <ColorOption id="black_and_red" displayName="ink_black_and_red" colors="#00FFFFFF #CC2A14 #7D786E #A8A294" />
+            <ColorOption id="black" displayName="ink_black" colors="#00FFFFFF #6E6960 #7D786E #A8A294" />
         </ColorConfiguration>
         <BooleanConfiguration id="needle" displayName="needle" defaultValue="TRUE" />
+        <BooleanConfiguration id="rose" displayName="rose" defaultValue="FALSE" />
     </UserConfigurations>
 
     <Scene backgroundColor="#000000">
@@ -32,6 +33,15 @@
             <Rectangle x="0" y="0" width="450" height="450">
                 <Fill color="[CONFIGURATION.paper.0]" />
             </Rectangle>
+        </PartDraw>
+
+        <PartDraw name="stain" x="0" y="0" width="450" height="450" blendMode="MULTIPLY">
+            <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
+            <Ellipse x="0" y="0" width="450" height="450">
+                <Fill color="#FFFFFF">
+                    <RadialGradient centerX="225" centerY="225" radius="225" colors="#FFFFFF #FFFFFF #EAD2AC" positions="0 0.74 1" />
+                </Fill>
+            </Ellipse>
         </PartDraw>
 
         <PartImage name="dots" x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.paper.1]">
@@ -47,28 +57,28 @@
             <Image resource="ticks_line" />
         </PartImage>
 
-        <Group name="star" x="201" y="8" width="48" height="48">
-            <PartImage name="occluder" x="0" y="0" width="48" height="48" alpha="0" tintColor="#000000">
+        <Group name="star" x="197" y="6" width="56" height="56">
+            <PartImage name="occluder" x="0" y="0" width="56" height="56" alpha="0" tintColor="#000000">
                 <Variant mode="AMBIENT" target="alpha" value="255" duration="0.3" startOffset="0.0" />
-                <Image resource="star_body" />
+                <Image resource="star_paper" />
             </PartImage>
-            <PartImage name="body" x="0" y="0" width="48" height="48" tintColor="[CONFIGURATION.paper.2]">
+            <PartImage name="paper" x="0" y="0" width="56" height="56" tintColor="[CONFIGURATION.paper.2]">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
-                <Image resource="star_body" />
+                <Image resource="star_paper" />
             </PartImage>
-            <PartImage name="red" x="0" y="0" width="48" height="48" tintColor="[CONFIGURATION.ink.1]">
+            <PartImage name="red" x="0" y="0" width="56" height="56" tintColor="[CONFIGURATION.ink.1]">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
                 <Image resource="star_red" />
             </PartImage>
-            <PartImage name="shade" x="0" y="0" width="48" height="48" tintColor="[CONFIGURATION.ink.3]">
+            <PartImage name="shade" x="0" y="0" width="56" height="56" tintColor="#14110F">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.3" />
                 <Image resource="star_shade" />
             </PartImage>
-            <PartImage name="line" x="0" y="0" width="48" height="48" tintColor="#14110F">
+            <PartImage name="line" x="0" y="0" width="56" height="56" tintColor="#14110F">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
                 <Image resource="star_line" />
             </PartImage>
-            <PartImage name="line_ambient" x="0" y="0" width="48" height="48" alpha="0" tintColor="#D8CCB0">
+            <PartImage name="line_ambient" x="0" y="0" width="56" height="56" alpha="0" tintColor="#D8CCB0">
                 <Variant mode="AMBIENT" target="alpha" value="255" duration="0.3" startOffset="0.0" />
                 <Image resource="star_line" />
             </PartImage>
@@ -750,65 +760,108 @@
             </Complication>
         </ComplicationSlot>
 
-        <Group name="nail" x="201" y="31" width="48" height="264" pivotX="0.5" pivotY="0.734848">
+        <BooleanConfiguration id="rose">
+            <BooleanOption id="TRUE">
+                <Group name="rose" x="145" y="145" width="160" height="160">
+                    <PartImage name="occluder" x="0" y="0" width="160" height="160" alpha="0" tintColor="#000000">
+                        <Variant mode="AMBIENT" target="alpha" value="255" duration="0.3" startOffset="0.0" />
+                        <Image resource="rose_paper" />
+                    </PartImage>
+                    <PartImage name="paper" x="0" y="0" width="160" height="160" tintColor="[CONFIGURATION.paper.2]">
+                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
+                        <Image resource="rose_paper" />
+                    </PartImage>
+                    <PartImage name="red" x="0" y="0" width="160" height="160" tintColor="[CONFIGURATION.ink.1]">
+                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
+                        <Image resource="rose_red" />
+                    </PartImage>
+                    <PartImage name="green" x="0" y="0" width="160" height="160" tintColor="[CONFIGURATION.ink.2]">
+                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
+                        <Image resource="rose_green" />
+                    </PartImage>
+                    <PartImage name="shade" x="0" y="0" width="160" height="160" tintColor="#14110F">
+                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.3" />
+                        <Image resource="rose_shade" />
+                    </PartImage>
+                    <PartImage name="line" x="0" y="0" width="160" height="160" tintColor="#14110F">
+                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
+                        <Image resource="rose_line" />
+                    </PartImage>
+                    <PartImage name="line_ambient" x="0" y="0" width="160" height="160" alpha="0" tintColor="#D8CCB0">
+                        <Variant mode="AMBIENT" target="alpha" value="255" duration="0.3" startOffset="0.0" />
+                        <Image resource="rose_line" />
+                    </PartImage>
+                </Group>
+            </BooleanOption>
+        </BooleanConfiguration>
+
+        <Group name="nail" x="199" y="32" width="52" height="268" pivotX="0.5" pivotY="0.720149">
             <Transform target="angle" value="[MINUTE] * 6" />
-            <PartImage name="occluder" x="0" y="0" width="48" height="264" alpha="0" tintColor="#000000">
+            <PartImage name="occluder" x="0" y="0" width="52" height="268" alpha="0" tintColor="#000000">
                 <Variant mode="AMBIENT" target="alpha" value="255" duration="0.3" startOffset="0.0" />
-                <Image resource="nail_body" />
+                <Image resource="nail_paper" />
             </PartImage>
-            <PartImage name="body" x="0" y="0" width="48" height="264" tintColor="[CONFIGURATION.paper.2]">
+            <PartImage name="paper" x="0" y="0" width="52" height="268" tintColor="[CONFIGURATION.paper.2]">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
-                <Image resource="nail_body" />
+                <Image resource="nail_paper" />
             </PartImage>
-            <PartImage name="yellow" x="0" y="0" width="48" height="264" tintColor="[CONFIGURATION.ink.0]">
+            <PartImage name="steel" x="0" y="0" width="52" height="268" tintColor="[CONFIGURATION.ink.3]">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
-                <Image resource="nail_yellow" />
+                <Image resource="nail_steel" />
             </PartImage>
-            <PartImage name="shade" x="0" y="0" width="48" height="264" tintColor="[CONFIGURATION.ink.3]">
+            <PartImage name="gold" x="0" y="0" width="52" height="268" tintColor="[CONFIGURATION.ink.0]">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
+                <Image resource="nail_gold" />
+            </PartImage>
+            <PartImage name="shade" x="0" y="0" width="52" height="268" tintColor="#14110F">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.3" />
                 <Image resource="nail_shade" />
             </PartImage>
-            <PartImage name="line" x="0" y="0" width="48" height="264" tintColor="#14110F">
+            <PartImage name="line" x="0" y="0" width="52" height="268" tintColor="#14110F">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
                 <Image resource="nail_line" />
             </PartImage>
-            <PartImage name="line_ambient" x="0" y="0" width="48" height="264" alpha="0" tintColor="#D8CCB0">
+            <PartImage name="line_ambient" x="0" y="0" width="52" height="268" alpha="0" tintColor="#D8CCB0">
                 <Variant mode="AMBIENT" target="alpha" value="255" duration="0.3" startOffset="0.0" />
                 <Image resource="nail_line" />
             </PartImage>
         </Group>
 
-        <Group name="dagger" x="185" y="45" width="80" height="250" pivotX="0.5" pivotY="0.720000">
+        <Group name="dagger" x="175" y="67" width="100" height="242" pivotX="0.5" pivotY="0.652893">
             <Transform target="angle" value="[HOUR_0_11] * 30 + [MINUTE] * 0.5" />
-            <PartImage name="occluder" x="0" y="0" width="80" height="250" alpha="0" tintColor="#000000">
+            <PartImage name="occluder" x="0" y="0" width="100" height="242" alpha="0" tintColor="#000000">
                 <Variant mode="AMBIENT" target="alpha" value="255" duration="0.3" startOffset="0.0" />
-                <Image resource="dagger_body" />
+                <Image resource="dagger_paper" />
             </PartImage>
-            <PartImage name="body" x="0" y="0" width="80" height="250" tintColor="[CONFIGURATION.paper.2]">
+            <PartImage name="paper" x="0" y="0" width="100" height="242" tintColor="[CONFIGURATION.paper.2]">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
-                <Image resource="dagger_body" />
+                <Image resource="dagger_paper" />
             </PartImage>
-            <PartImage name="yellow" x="0" y="0" width="80" height="250" tintColor="[CONFIGURATION.ink.0]">
+            <PartImage name="steel" x="0" y="0" width="100" height="242" tintColor="[CONFIGURATION.ink.3]">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
-                <Image resource="dagger_yellow" />
+                <Image resource="dagger_steel" />
             </PartImage>
-            <PartImage name="red" x="0" y="0" width="80" height="250" tintColor="[CONFIGURATION.ink.1]">
+            <PartImage name="gold" x="0" y="0" width="100" height="242" tintColor="[CONFIGURATION.ink.0]">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
+                <Image resource="dagger_gold" />
+            </PartImage>
+            <PartImage name="red" x="0" y="0" width="100" height="242" tintColor="[CONFIGURATION.ink.1]">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
                 <Image resource="dagger_red" />
             </PartImage>
-            <PartImage name="green" x="0" y="0" width="80" height="250" tintColor="[CONFIGURATION.ink.2]">
+            <PartImage name="green" x="0" y="0" width="100" height="242" tintColor="[CONFIGURATION.ink.2]">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
                 <Image resource="dagger_green" />
             </PartImage>
-            <PartImage name="shade" x="0" y="0" width="80" height="250" tintColor="[CONFIGURATION.ink.3]">
+            <PartImage name="shade" x="0" y="0" width="100" height="242" tintColor="#14110F">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.3" />
                 <Image resource="dagger_shade" />
             </PartImage>
-            <PartImage name="line" x="0" y="0" width="80" height="250" tintColor="#14110F">
+            <PartImage name="line" x="0" y="0" width="100" height="242" tintColor="#14110F">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
                 <Image resource="dagger_line" />
             </PartImage>
-            <PartImage name="line_ambient" x="0" y="0" width="80" height="250" alpha="0" tintColor="#D8CCB0">
+            <PartImage name="line_ambient" x="0" y="0" width="100" height="242" alpha="0" tintColor="#D8CCB0">
                 <Variant mode="AMBIENT" target="alpha" value="255" duration="0.3" startOffset="0.0" />
                 <Image resource="dagger_line" />
             </PartImage>
@@ -823,40 +876,5 @@
                 </AnalogClock>
             </BooleanOption>
         </BooleanConfiguration>
-
-        <Group name="rose" x="153" y="153" width="144" height="144">
-            <PartImage name="occluder" x="0" y="0" width="144" height="144" alpha="0" tintColor="#000000">
-                <Variant mode="AMBIENT" target="alpha" value="255" duration="0.3" startOffset="0.0" />
-                <Image resource="rose_body" />
-            </PartImage>
-            <PartImage name="body" x="0" y="0" width="144" height="144" tintColor="[CONFIGURATION.paper.2]">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
-                <Image resource="rose_body" />
-            </PartImage>
-            <PartImage name="yellow" x="0" y="0" width="144" height="144" tintColor="[CONFIGURATION.ink.0]">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
-                <Image resource="rose_yellow" />
-            </PartImage>
-            <PartImage name="red" x="0" y="0" width="144" height="144" tintColor="[CONFIGURATION.ink.1]">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
-                <Image resource="rose_red" />
-            </PartImage>
-            <PartImage name="green" x="0" y="0" width="144" height="144" tintColor="[CONFIGURATION.ink.2]">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
-                <Image resource="rose_green" />
-            </PartImage>
-            <PartImage name="shade" x="0" y="0" width="144" height="144" tintColor="[CONFIGURATION.ink.3]">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.3" />
-                <Image resource="rose_shade" />
-            </PartImage>
-            <PartImage name="line" x="0" y="0" width="144" height="144" tintColor="#14110F">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
-                <Image resource="rose_line" />
-            </PartImage>
-            <PartImage name="line_ambient" x="0" y="0" width="144" height="144" alpha="0" tintColor="#D8CCB0">
-                <Variant mode="AMBIENT" target="alpha" value="255" duration="0.3" startOffset="0.0" />
-                <Image resource="rose_line" />
-            </PartImage>
-        </Group>
     </Scene>
 </WatchFace>
