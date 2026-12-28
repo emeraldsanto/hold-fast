@@ -1,11 +1,12 @@
 # Hold Fast
 
-An American traditional tattoo watch face for Wear OS. A dagger points to the hour, a nail to the minute and a tattoo needle to the second.
+An American traditional tattoo watch face for Wear OS. A dagger points to the hour, a nail to the minute and a tattoo needle to the second. All three run through a rose.
 
-<img src="watchface/src/main/res/drawable-nodpi/preview.png" width="240" alt="A red dagger, an iron nail and a thin red needle on an aged paper dial">
+<img src="watchface/src/main/res/drawable-nodpi/preview.png" width="240" alt="A dagger, a nail and a thin red needle running through a red rose on a cream paper dial">
 
-- Four palettes: Classic, Everyday, Midnight and Sailor
-- Four complication slots, all empty until you fill them
+- Three papers: Flash paper, Shellac and Midnight
+- Three ink schemes: Full colour, Black and red, and Black
+- Four complication slots at the top, right, bottom and left, all empty until you fill them
 - An optional second hand
 - An always-on mode that keeps only the linework
 
@@ -23,13 +24,26 @@ You need [mise](https://mise.jdx.dev), `adb` and the Android SDK with platform 3
 
 ## Change the artwork
 
-Each file in `art/` holds one hand or the dial, split into named layers. Layers are white because the watch face tints them.
+Each file in `art/` is a normal full-colour drawing. The render script splits it into one layer per ink, so stick to these colours:
 
-1. Edit the SVG and keep the layer names and canvas size.
+| Ink | Colour |
+| --- | --- |
+| Bare paper | `#F3E6C4` |
+| Yellow | `#F4C21C` |
+| Red | `#D5341F` |
+| Green | `#1E7044` |
+| Shading | `#14203C` |
+| Line | `#14110F` |
+
+1. Edit the SVG and keep its canvas size.
 2. Run `mise exec -- scripts/render-art.sh`.
 3. Run `mise exec -- scripts/install.sh`.
 
-Colours, layout and animation live in `watchface/src/main/res/raw/watchface.xml`.
+Paper and ink options, layout and animation live in `watchface/src/main/res/raw/watchface.xml`.
+
+## References
+
+The drawings are original. Their construction follows Cap Coleman's 1936 flash at [The Mariners' Museum](https://www.marinersmuseum.org/2020/10/tattooinga-dead-art/) and an early [flash book at the Smithsonian](https://www.si.edu/object/tattoo-flash:saam_1998.84.50D).
 
 ## Licence
 

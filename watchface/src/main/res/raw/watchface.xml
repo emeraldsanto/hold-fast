@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Hold Fast. Every image is white and tinted here.
+    Hold Fast. Every image is white and tinted here. See scripts/render-art.sh for how the layers are made.
 
-    Palette colours, in order: 0 ground, 1 line, 2 blade and needle, 3 guard and pommel, 4 grip.
+    Paper colours, in order: 0 ground, 1 hour marks and text, 2 bare paper inside the drawings.
+    Ink colours, in order: 0 yellow, 1 red, 2 green, 3 shading. A transparent ink leaves bare paper.
 
     The staggered offsets on the ambient variants make waking look like a tattoo going on: linework,
     then shading, then colour. The hands always show the right time while that happens.
@@ -12,11 +13,15 @@
     <Metadata key="PREVIEW_TIME" value="10:08:36" />
 
     <UserConfigurations>
-        <ColorConfiguration id="palette" displayName="palette" defaultValue="classic">
-            <ColorOption id="classic" displayName="palette_classic" colors="#E6D3A8 #17120F #A3262A #D9992B #2F6B4A" />
-            <ColorOption id="everyday" displayName="palette_everyday" colors="#DDD3BD #17120F #77736B #A9A395 #4B4843" />
-            <ColorOption id="midnight" displayName="palette_midnight" colors="#000000 #E6D9BC #8F2F2F #A87A2C #2F5A44" />
-            <ColorOption id="sailor" displayName="palette_sailor" colors="#E8DCC0 #17120F #2F4F86 #B5312E #E8DCC0" />
+        <ColorConfiguration id="paper" displayName="paper" defaultValue="flash">
+            <ColorOption id="flash" displayName="paper_flash" colors="#F3E6C4 #14110F #F3E6C4" />
+            <ColorOption id="shellac" displayName="paper_shellac" colors="#E9C868 #14110F #E9C868" />
+            <ColorOption id="midnight" displayName="paper_midnight" colors="#000000 #EADBB5 #EADBB5" />
+        </ColorConfiguration>
+        <ColorConfiguration id="ink" displayName="ink" defaultValue="colour">
+            <ColorOption id="colour" displayName="ink_colour" colors="#F4C21C #D5341F #1E7044 #14203C" />
+            <ColorOption id="black_and_red" displayName="ink_black_and_red" colors="#00FFFFFF #D5341F #4A4742 #14110F" />
+            <ColorOption id="black" displayName="ink_black" colors="#00FFFFFF #8A857B #4A4742 #14110F" />
         </ColorConfiguration>
         <BooleanConfiguration id="needle" displayName="needle" defaultValue="TRUE" />
     </UserConfigurations>
@@ -25,24 +30,51 @@
         <PartDraw name="ground" x="0" y="0" width="450" height="450">
             <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
             <Rectangle x="0" y="0" width="450" height="450">
-                <Fill color="[CONFIGURATION.palette.0]" />
+                <Fill color="[CONFIGURATION.paper.0]" />
             </Rectangle>
         </PartDraw>
 
-        <PartImage name="dots" x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.palette.1]">
+        <PartImage name="dots" x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.paper.1]">
             <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
-            <Image resource="dial_dots" />
+            <Image resource="dots_line" />
         </PartImage>
-        <PartImage name="ticks" x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.palette.1]">
+        <PartImage name="ticks" x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.paper.1]">
             <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
-            <Image resource="dial_ticks" />
+            <Image resource="ticks_line" />
         </PartImage>
         <PartImage name="ticks_ambient" x="0" y="0" width="450" height="450" alpha="0" tintColor="#D8CCB0">
             <Variant mode="AMBIENT" target="alpha" value="255" duration="0.3" startOffset="0.0" />
-            <Image resource="dial_ticks" />
+            <Image resource="ticks_line" />
         </PartImage>
 
-        <ComplicationSlot name="top_left" slotId="0" displayName="slot_top_left" x="95" y="95" width="84" height="84" supportedTypes="SHORT_TEXT RANGED_VALUE GOAL_PROGRESS MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+        <Group name="star" x="201" y="8" width="48" height="48">
+            <PartImage name="occluder" x="0" y="0" width="48" height="48" alpha="0" tintColor="#000000">
+                <Variant mode="AMBIENT" target="alpha" value="255" duration="0.3" startOffset="0.0" />
+                <Image resource="star_body" />
+            </PartImage>
+            <PartImage name="body" x="0" y="0" width="48" height="48" tintColor="[CONFIGURATION.paper.2]">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
+                <Image resource="star_body" />
+            </PartImage>
+            <PartImage name="red" x="0" y="0" width="48" height="48" tintColor="[CONFIGURATION.ink.1]">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
+                <Image resource="star_red" />
+            </PartImage>
+            <PartImage name="shade" x="0" y="0" width="48" height="48" tintColor="[CONFIGURATION.ink.3]">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.3" />
+                <Image resource="star_shade" />
+            </PartImage>
+            <PartImage name="line" x="0" y="0" width="48" height="48" tintColor="#14110F">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
+                <Image resource="star_line" />
+            </PartImage>
+            <PartImage name="line_ambient" x="0" y="0" width="48" height="48" alpha="0" tintColor="#D8CCB0">
+                <Variant mode="AMBIENT" target="alpha" value="255" duration="0.3" startOffset="0.0" />
+                <Image resource="star_line" />
+            </PartImage>
+        </Group>
+
+        <ComplicationSlot name="top" slotId="0" displayName="slot_top" x="183" y="70" width="84" height="84" supportedTypes="SHORT_TEXT RANGED_VALUE GOAL_PROGRESS MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
             <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
             <BoundingOval x="0" y="0" width="84" height="84" />
             <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
@@ -54,12 +86,12 @@
                     </Expressions>
                     <Compare expression="hasIcon">
                         <Group name="icon_and_text" x="0" y="0" width="84" height="84">
-                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.palette.1]">
+                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.paper.1]">
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -70,14 +102,14 @@
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -88,7 +120,7 @@
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -105,12 +137,12 @@
                     </Expressions>
                     <Compare expression="hasIcon">
                         <Group name="icon_and_text" x="0" y="0" width="84" height="84">
-                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.palette.1]">
+                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.paper.1]">
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -121,14 +153,14 @@
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -139,7 +171,7 @@
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -156,12 +188,12 @@
                     </Expressions>
                     <Compare expression="hasIcon">
                         <Group name="icon_and_text" x="0" y="0" width="84" height="84">
-                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.palette.1]">
+                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.paper.1]">
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -172,14 +204,14 @@
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -190,7 +222,7 @@
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -200,7 +232,7 @@
                 </Condition>
             </Complication>
             <Complication type="MONOCHROMATIC_IMAGE">
-                <PartImage x="18" y="18" width="48" height="48" tintColor="[CONFIGURATION.palette.1]">
+                <PartImage x="18" y="18" width="48" height="48" tintColor="[CONFIGURATION.paper.1]">
                     <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                 </PartImage>
             </Complication>
@@ -211,7 +243,7 @@
             </Complication>
         </ComplicationSlot>
 
-        <ComplicationSlot name="top_right" slotId="1" displayName="slot_top_right" x="271" y="95" width="84" height="84" supportedTypes="SHORT_TEXT RANGED_VALUE GOAL_PROGRESS MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+        <ComplicationSlot name="right" slotId="1" displayName="slot_right" x="300" y="183" width="84" height="84" supportedTypes="SHORT_TEXT RANGED_VALUE GOAL_PROGRESS MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
             <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
             <BoundingOval x="0" y="0" width="84" height="84" />
             <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
@@ -223,12 +255,12 @@
                     </Expressions>
                     <Compare expression="hasIcon">
                         <Group name="icon_and_text" x="0" y="0" width="84" height="84">
-                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.palette.1]">
+                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.paper.1]">
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -239,14 +271,14 @@
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -257,7 +289,7 @@
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -274,12 +306,12 @@
                     </Expressions>
                     <Compare expression="hasIcon">
                         <Group name="icon_and_text" x="0" y="0" width="84" height="84">
-                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.palette.1]">
+                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.paper.1]">
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -290,14 +322,14 @@
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -308,7 +340,7 @@
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -325,12 +357,12 @@
                     </Expressions>
                     <Compare expression="hasIcon">
                         <Group name="icon_and_text" x="0" y="0" width="84" height="84">
-                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.palette.1]">
+                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.paper.1]">
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -341,14 +373,14 @@
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -359,7 +391,7 @@
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -369,7 +401,7 @@
                 </Condition>
             </Complication>
             <Complication type="MONOCHROMATIC_IMAGE">
-                <PartImage x="18" y="18" width="48" height="48" tintColor="[CONFIGURATION.palette.1]">
+                <PartImage x="18" y="18" width="48" height="48" tintColor="[CONFIGURATION.paper.1]">
                     <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                 </PartImage>
             </Complication>
@@ -380,7 +412,7 @@
             </Complication>
         </ComplicationSlot>
 
-        <ComplicationSlot name="bottom_left" slotId="2" displayName="slot_bottom_left" x="95" y="271" width="84" height="84" supportedTypes="SHORT_TEXT RANGED_VALUE GOAL_PROGRESS MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+        <ComplicationSlot name="bottom" slotId="2" displayName="slot_bottom" x="183" y="296" width="84" height="84" supportedTypes="SHORT_TEXT RANGED_VALUE GOAL_PROGRESS MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
             <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
             <BoundingOval x="0" y="0" width="84" height="84" />
             <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
@@ -392,12 +424,12 @@
                     </Expressions>
                     <Compare expression="hasIcon">
                         <Group name="icon_and_text" x="0" y="0" width="84" height="84">
-                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.palette.1]">
+                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.paper.1]">
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -408,14 +440,14 @@
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -426,7 +458,7 @@
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -443,12 +475,12 @@
                     </Expressions>
                     <Compare expression="hasIcon">
                         <Group name="icon_and_text" x="0" y="0" width="84" height="84">
-                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.palette.1]">
+                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.paper.1]">
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -459,14 +491,14 @@
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -477,7 +509,7 @@
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -494,12 +526,12 @@
                     </Expressions>
                     <Compare expression="hasIcon">
                         <Group name="icon_and_text" x="0" y="0" width="84" height="84">
-                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.palette.1]">
+                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.paper.1]">
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -510,14 +542,14 @@
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -528,7 +560,7 @@
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -538,7 +570,7 @@
                 </Condition>
             </Complication>
             <Complication type="MONOCHROMATIC_IMAGE">
-                <PartImage x="18" y="18" width="48" height="48" tintColor="[CONFIGURATION.palette.1]">
+                <PartImage x="18" y="18" width="48" height="48" tintColor="[CONFIGURATION.paper.1]">
                     <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                 </PartImage>
             </Complication>
@@ -549,7 +581,7 @@
             </Complication>
         </ComplicationSlot>
 
-        <ComplicationSlot name="bottom_right" slotId="3" displayName="slot_bottom_right" x="271" y="271" width="84" height="84" supportedTypes="SHORT_TEXT RANGED_VALUE GOAL_PROGRESS MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+        <ComplicationSlot name="left" slotId="3" displayName="slot_left" x="66" y="183" width="84" height="84" supportedTypes="SHORT_TEXT RANGED_VALUE GOAL_PROGRESS MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
             <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
             <BoundingOval x="0" y="0" width="84" height="84" />
             <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
@@ -561,12 +593,12 @@
                     </Expressions>
                     <Compare expression="hasIcon">
                         <Group name="icon_and_text" x="0" y="0" width="84" height="84">
-                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.palette.1]">
+                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.paper.1]">
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -577,14 +609,14 @@
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -595,7 +627,7 @@
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -612,12 +644,12 @@
                     </Expressions>
                     <Compare expression="hasIcon">
                         <Group name="icon_and_text" x="0" y="0" width="84" height="84">
-                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.palette.1]">
+                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.paper.1]">
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -628,14 +660,14 @@
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -646,7 +678,7 @@
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -663,12 +695,12 @@
                     </Expressions>
                     <Compare expression="hasIcon">
                         <Group name="icon_and_text" x="0" y="0" width="84" height="84">
-                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.palette.1]">
+                    <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.paper.1]">
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -679,14 +711,14 @@
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -697,7 +729,7 @@
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
                         <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
-                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
+                            <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.paper.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
                         </Text>
@@ -707,7 +739,7 @@
                 </Condition>
             </Complication>
             <Complication type="MONOCHROMATIC_IMAGE">
-                <PartImage x="18" y="18" width="48" height="48" tintColor="[CONFIGURATION.palette.1]">
+                <PartImage x="18" y="18" width="48" height="48" tintColor="[CONFIGURATION.paper.1]">
                     <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                 </PartImage>
             </Complication>
@@ -718,67 +750,65 @@
             </Complication>
         </ComplicationSlot>
 
-        <Group name="nail" x="205" y="35" width="40" height="250" pivotX="0.5" pivotY="0.760000">
+        <Group name="nail" x="201" y="31" width="48" height="264" pivotX="0.5" pivotY="0.734848">
             <Transform target="angle" value="[MINUTE] * 6" />
-            <PartImage name="occluder" x="0" y="0" width="40" height="250" tintColor="#000000">
+            <PartImage name="occluder" x="0" y="0" width="48" height="264" alpha="0" tintColor="#000000">
+                <Variant mode="AMBIENT" target="alpha" value="255" duration="0.3" startOffset="0.0" />
                 <Image resource="nail_body" />
             </PartImage>
-            <PartImage name="ground" x="0" y="0" width="40" height="250" tintColor="[CONFIGURATION.palette.0]">
+            <PartImage name="body" x="0" y="0" width="48" height="264" tintColor="[CONFIGURATION.paper.2]">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
                 <Image resource="nail_body" />
             </PartImage>
-            <PartImage name="iron" x="0" y="0" width="40" height="250" tintColor="#8B8D89">
+            <PartImage name="yellow" x="0" y="0" width="48" height="264" tintColor="[CONFIGURATION.ink.0]">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
-                <Image resource="nail_body" />
+                <Image resource="nail_yellow" />
             </PartImage>
-            <PartImage name="shade" x="0" y="0" width="40" height="250" tintColor="#17120F">
+            <PartImage name="shade" x="0" y="0" width="48" height="264" tintColor="[CONFIGURATION.ink.3]">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.3" />
                 <Image resource="nail_shade" />
             </PartImage>
-            <PartImage name="line" x="0" y="0" width="40" height="250" tintColor="[CONFIGURATION.palette.1]">
+            <PartImage name="line" x="0" y="0" width="48" height="264" tintColor="#14110F">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
                 <Image resource="nail_line" />
             </PartImage>
-            <PartImage name="line_ambient" x="0" y="0" width="40" height="250" alpha="0" tintColor="#D8CCB0">
+            <PartImage name="line_ambient" x="0" y="0" width="48" height="264" alpha="0" tintColor="#D8CCB0">
                 <Variant mode="AMBIENT" target="alpha" value="255" duration="0.3" startOffset="0.0" />
                 <Image resource="nail_line" />
             </PartImage>
         </Group>
 
-        <Group name="dagger" x="181" y="75" width="88" height="196" pivotX="0.5" pivotY="0.765306">
+        <Group name="dagger" x="185" y="45" width="80" height="250" pivotX="0.5" pivotY="0.720000">
             <Transform target="angle" value="[HOUR_0_11] * 30 + [MINUTE] * 0.5" />
-            <PartImage name="occluder" x="0" y="0" width="88" height="196" tintColor="#000000">
+            <PartImage name="occluder" x="0" y="0" width="80" height="250" alpha="0" tintColor="#000000">
+                <Variant mode="AMBIENT" target="alpha" value="255" duration="0.3" startOffset="0.0" />
                 <Image resource="dagger_body" />
             </PartImage>
-            <PartImage name="ground" x="0" y="0" width="88" height="196" tintColor="[CONFIGURATION.palette.0]">
+            <PartImage name="body" x="0" y="0" width="80" height="250" tintColor="[CONFIGURATION.paper.2]">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
                 <Image resource="dagger_body" />
             </PartImage>
-            <PartImage name="blade" x="0" y="0" width="88" height="196" tintColor="[CONFIGURATION.palette.2]">
+            <PartImage name="yellow" x="0" y="0" width="80" height="250" tintColor="[CONFIGURATION.ink.0]">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
-                <Image resource="dagger_body" />
+                <Image resource="dagger_yellow" />
             </PartImage>
-            <PartImage name="grip" x="0" y="0" width="88" height="196" tintColor="[CONFIGURATION.palette.4]">
+            <PartImage name="red" x="0" y="0" width="80" height="250" tintColor="[CONFIGURATION.ink.1]">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
-                <Image resource="dagger_grip" />
+                <Image resource="dagger_red" />
             </PartImage>
-            <PartImage name="brass" x="0" y="0" width="88" height="196" tintColor="[CONFIGURATION.palette.3]">
+            <PartImage name="green" x="0" y="0" width="80" height="250" tintColor="[CONFIGURATION.ink.2]">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
-                <Image resource="dagger_brass" />
+                <Image resource="dagger_green" />
             </PartImage>
-            <PartImage name="gem" x="0" y="0" width="88" height="196" tintColor="[CONFIGURATION.palette.2]">
-                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
-                <Image resource="dagger_gem" />
-            </PartImage>
-            <PartImage name="shade" x="0" y="0" width="88" height="196" tintColor="#17120F">
+            <PartImage name="shade" x="0" y="0" width="80" height="250" tintColor="[CONFIGURATION.ink.3]">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.3" />
                 <Image resource="dagger_shade" />
             </PartImage>
-            <PartImage name="line" x="0" y="0" width="88" height="196" tintColor="[CONFIGURATION.palette.1]">
+            <PartImage name="line" x="0" y="0" width="80" height="250" tintColor="#14110F">
                 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
                 <Image resource="dagger_line" />
             </PartImage>
-            <PartImage name="line_ambient" x="0" y="0" width="88" height="196" alpha="0" tintColor="#D8CCB0">
+            <PartImage name="line_ambient" x="0" y="0" width="80" height="250" alpha="0" tintColor="#D8CCB0">
                 <Variant mode="AMBIENT" target="alpha" value="255" duration="0.3" startOffset="0.0" />
                 <Image resource="dagger_line" />
             </PartImage>
@@ -787,11 +817,46 @@
         <BooleanConfiguration id="needle">
             <BooleanOption id="TRUE">
                 <AnalogClock x="0" y="0" width="450" height="450">
-                    <SecondHand resource="needle_line" x="213" y="20" width="24" height="282" pivotX="0.5" pivotY="0.726950" tintColor="[CONFIGURATION.palette.2]">
+                    <SecondHand resource="needle_red" x="213" y="20" width="24" height="282" pivotX="0.5" pivotY="0.726950" tintColor="[CONFIGURATION.ink.1]">
                         <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
                     </SecondHand>
                 </AnalogClock>
             </BooleanOption>
         </BooleanConfiguration>
+
+        <Group name="rose" x="153" y="153" width="144" height="144">
+            <PartImage name="occluder" x="0" y="0" width="144" height="144" alpha="0" tintColor="#000000">
+                <Variant mode="AMBIENT" target="alpha" value="255" duration="0.3" startOffset="0.0" />
+                <Image resource="rose_body" />
+            </PartImage>
+            <PartImage name="body" x="0" y="0" width="144" height="144" tintColor="[CONFIGURATION.paper.2]">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
+                <Image resource="rose_body" />
+            </PartImage>
+            <PartImage name="yellow" x="0" y="0" width="144" height="144" tintColor="[CONFIGURATION.ink.0]">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
+                <Image resource="rose_yellow" />
+            </PartImage>
+            <PartImage name="red" x="0" y="0" width="144" height="144" tintColor="[CONFIGURATION.ink.1]">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
+                <Image resource="rose_red" />
+            </PartImage>
+            <PartImage name="green" x="0" y="0" width="144" height="144" tintColor="[CONFIGURATION.ink.2]">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
+                <Image resource="rose_green" />
+            </PartImage>
+            <PartImage name="shade" x="0" y="0" width="144" height="144" tintColor="[CONFIGURATION.ink.3]">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.3" />
+                <Image resource="rose_shade" />
+            </PartImage>
+            <PartImage name="line" x="0" y="0" width="144" height="144" tintColor="#14110F">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
+                <Image resource="rose_line" />
+            </PartImage>
+            <PartImage name="line_ambient" x="0" y="0" width="144" height="144" alpha="0" tintColor="#D8CCB0">
+                <Variant mode="AMBIENT" target="alpha" value="255" duration="0.3" startOffset="0.0" />
+                <Image resource="rose_line" />
+            </PartImage>
+        </Group>
     </Scene>
 </WatchFace>

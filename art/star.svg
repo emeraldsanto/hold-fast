@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <!-- The nautical star at 12. -->
+  <g transform="translate(-201 -8)">
+    <g fill="#F3E6C4" stroke="#F3E6C4" stroke-width="8" stroke-linejoin="round">
+      <path d="M225 13 L229.7 25.5 L243.1 26.1 L232.6 34.5 L236.2 47.4 L225 40 L213.8 47.4 L217.4 34.5 L206.9 26.1 L220.3 25.5 Z"/>
+    </g>
+    <g fill="#D5341F">
+      <path d="M225 13 L229.7 25.5 L243.1 26.1 L232.6 34.5 L236.2 47.4 L225 40 L213.8 47.4 L217.4 34.5 L206.9 26.1 L220.3 25.5 Z"/>
+    </g>
+    <g fill="#14203C">
+      <path d="M225 32 L225 13 L229.7 25.5 Z M225 32 L243.1 26.1 L232.6 34.5 Z M225 32 L236.2 47.4 L225 40 Z M225 32 L213.8 47.4 L217.4 34.5 Z M225 32 L206.9 26.1 L220.3 25.5 Z"/>
+    </g>
+    <g fill="none" stroke="#14110F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M225 13 L229.7 25.5 L243.1 26.1 L232.6 34.5 L236.2 47.4 L225 40 L213.8 47.4 L217.4 34.5 L206.9 26.1 L220.3 25.5 Z"/>
+    </g>
+  </g>
+</svg>
