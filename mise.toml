@@ -1,0 +1,4 @@
+[tools]
+"aqua:linebender/resvg" = "0.51.0"
+gradle = "9.9.4"
+java = "temurin-17.0.21.1+2"
