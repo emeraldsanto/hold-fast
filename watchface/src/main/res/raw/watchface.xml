@@ -4,7 +4,7 @@
 
     Palette colours, in order: 0 ground, 1 line, 2 blade and needle, 3 guard and pommel, 4 grip.
 
-    Waking plays the ambient variants backwards in stages, the way a tattoo goes on: linework,
+    The staggered offsets on the ambient variants make waking look like a tattoo going on: linework,
     then shading, then colour. The hands always show the right time while that happens.
 -->
 <WatchFace width="450" height="450">
@@ -42,7 +42,7 @@
             <Image resource="dial_ticks" />
         </PartImage>
 
-        <ComplicationSlot name="top_left" slotId="0" displayName="slot_top_left" x="104" y="104" width="84" height="84" supportedTypes="SHORT_TEXT RANGED_VALUE GOAL_PROGRESS MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+        <ComplicationSlot name="top_left" slotId="0" displayName="slot_top_left" x="95" y="95" width="84" height="84" supportedTypes="SHORT_TEXT RANGED_VALUE GOAL_PROGRESS MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
             <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
             <BoundingOval x="0" y="0" width="84" height="84" />
             <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
@@ -58,7 +58,7 @@
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -69,14 +69,14 @@
                     <Compare expression="hasTitle">
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -87,7 +87,7 @@
                     <Default>
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -109,7 +109,7 @@
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -120,14 +120,14 @@
                     <Compare expression="hasTitle">
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -138,7 +138,7 @@
                     <Default>
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -160,7 +160,7 @@
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -171,14 +171,14 @@
                     <Compare expression="hasTitle">
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -189,7 +189,7 @@
                     <Default>
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -211,7 +211,7 @@
             </Complication>
         </ComplicationSlot>
 
-        <ComplicationSlot name="top_right" slotId="1" displayName="slot_top_right" x="262" y="104" width="84" height="84" supportedTypes="SHORT_TEXT RANGED_VALUE GOAL_PROGRESS MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+        <ComplicationSlot name="top_right" slotId="1" displayName="slot_top_right" x="271" y="95" width="84" height="84" supportedTypes="SHORT_TEXT RANGED_VALUE GOAL_PROGRESS MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
             <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
             <BoundingOval x="0" y="0" width="84" height="84" />
             <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
@@ -227,7 +227,7 @@
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -238,14 +238,14 @@
                     <Compare expression="hasTitle">
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -256,7 +256,7 @@
                     <Default>
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -278,7 +278,7 @@
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -289,14 +289,14 @@
                     <Compare expression="hasTitle">
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -307,7 +307,7 @@
                     <Default>
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -329,7 +329,7 @@
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -340,14 +340,14 @@
                     <Compare expression="hasTitle">
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -358,7 +358,7 @@
                     <Default>
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -380,7 +380,7 @@
             </Complication>
         </ComplicationSlot>
 
-        <ComplicationSlot name="bottom_left" slotId="2" displayName="slot_bottom_left" x="104" y="262" width="84" height="84" supportedTypes="SHORT_TEXT RANGED_VALUE GOAL_PROGRESS MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+        <ComplicationSlot name="bottom_left" slotId="2" displayName="slot_bottom_left" x="95" y="271" width="84" height="84" supportedTypes="SHORT_TEXT RANGED_VALUE GOAL_PROGRESS MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
             <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
             <BoundingOval x="0" y="0" width="84" height="84" />
             <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
@@ -396,7 +396,7 @@
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -407,14 +407,14 @@
                     <Compare expression="hasTitle">
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -425,7 +425,7 @@
                     <Default>
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -447,7 +447,7 @@
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -458,14 +458,14 @@
                     <Compare expression="hasTitle">
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -476,7 +476,7 @@
                     <Default>
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -498,7 +498,7 @@
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -509,14 +509,14 @@
                     <Compare expression="hasTitle">
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -527,7 +527,7 @@
                     <Default>
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -549,7 +549,7 @@
             </Complication>
         </ComplicationSlot>
 
-        <ComplicationSlot name="bottom_right" slotId="3" displayName="slot_bottom_right" x="262" y="262" width="84" height="84" supportedTypes="SHORT_TEXT RANGED_VALUE GOAL_PROGRESS MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+        <ComplicationSlot name="bottom_right" slotId="3" displayName="slot_bottom_right" x="271" y="271" width="84" height="84" supportedTypes="SHORT_TEXT RANGED_VALUE GOAL_PROGRESS MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
             <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
             <BoundingOval x="0" y="0" width="84" height="84" />
             <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
@@ -565,7 +565,7 @@
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -576,14 +576,14 @@
                     <Compare expression="hasTitle">
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -594,7 +594,7 @@
                     <Default>
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -616,7 +616,7 @@
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -627,14 +627,14 @@
                     <Compare expression="hasTitle">
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -645,7 +645,7 @@
                     <Default>
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -667,7 +667,7 @@
                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                     </PartImage>
                     <PartText x="0" y="40" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -678,14 +678,14 @@
                     <Compare expression="hasTitle">
                         <Group name="title_and_text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="14" width="84" height="24">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="18" weight="MEDIUM" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
                             </Font>
                         </Text>
                     </PartText>
                     <PartText x="0" y="38" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
@@ -696,7 +696,7 @@
                     <Default>
                         <Group name="text" x="0" y="0" width="84" height="84">
                     <PartText x="0" y="26" width="84" height="32">
-                        <Text align="CENTER" ellipsis="TRUE">
+                        <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
                             <Font family="SYNC_TO_DEVICE" size="25" weight="BOLD" color="[CONFIGURATION.palette.1]">
                                 <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
                             </Font>
