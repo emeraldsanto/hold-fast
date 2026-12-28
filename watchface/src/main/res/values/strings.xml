@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hold Fast</string>
+    <string name="needle">Second hand</string>
+    <string name="palette">Palette</string>
+    <string name="palette_classic">Classic</string>
+    <string name="palette_everyday">Everyday</string>
+    <string name="palette_midnight">Midnight</string>
+    <string name="palette_sailor">Sailor</string>
+    <string name="slot_bottom_left">Bottom left</string>
+    <string name="slot_bottom_right">Bottom right</string>
+    <string name="slot_top_left">Top left</string>
+    <string name="slot_top_right">Top right</string>
+</resources>
