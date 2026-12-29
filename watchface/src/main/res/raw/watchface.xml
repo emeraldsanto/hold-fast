@@ -29,7 +29,6 @@
             <ColorOption id="black" displayName="ink_black" colors="#00FFFFFF #6E6960 #7D786E #A8A294" />
         </ColorConfiguration>
         <BooleanConfiguration id="needle" displayName="needle" defaultValue="TRUE" />
-        <BooleanConfiguration id="rose" displayName="rose" defaultValue="FALSE" />
     </UserConfigurations>
 
     <Scene backgroundColor="#000000">
@@ -1550,41 +1549,6 @@
                 </PartImage>
             </Complication>
         </ComplicationSlot>
-
-        <BooleanConfiguration id="rose">
-            <BooleanOption id="TRUE">
-                <Group name="rose" x="145" y="145" width="160" height="160">
-                    <PartImage name="occluder" x="0" y="0" width="160" height="160" alpha="0" tintColor="#000000">
-                        <Variant mode="AMBIENT" target="alpha" value="255" duration="0.1" />
-                        <Image resource="rose_paper" />
-                    </PartImage>
-                    <PartImage name="paper" x="0" y="0" width="160" height="160" tintColor="[CONFIGURATION.paper.2]">
-                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.1" />
-                        <Image resource="rose_paper" />
-                    </PartImage>
-                    <PartImage name="red" x="0" y="0" width="160" height="160" tintColor="[CONFIGURATION.ink.1]">
-                        <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0" interpolation="EASE_IN" />
-                        <Image resource="rose_red" />
-                    </PartImage>
-                    <PartImage name="green" x="0" y="0" width="160" height="160" tintColor="[CONFIGURATION.ink.2]">
-                        <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0" interpolation="EASE_IN" />
-                        <Image resource="rose_green" />
-                    </PartImage>
-                    <PartImage name="shade" x="0" y="0" width="160" height="160" tintColor="#14110F">
-                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.8" interpolation="EASE_IN" />
-                        <Image resource="rose_shade" />
-                    </PartImage>
-                    <PartImage name="line" x="0" y="0" width="160" height="160" tintColor="#14110F">
-                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.1" />
-                        <Image resource="rose_line" />
-                    </PartImage>
-                    <PartImage name="line_ambient" x="0" y="0" width="160" height="160" alpha="0" tintColor="#D8CCB0">
-                        <Variant mode="AMBIENT" target="alpha" value="255" duration="0.1" />
-                        <Image resource="rose_line" />
-                    </PartImage>
-                </Group>
-            </BooleanOption>
-        </BooleanConfiguration>
 
         <BooleanConfiguration id="needle">
             <BooleanOption id="TRUE">
