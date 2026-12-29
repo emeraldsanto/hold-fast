@@ -26,15 +26,9 @@ Pick a paper and an ink separately, for nine combinations.
 | :---: | :---: | :---: |
 | <img src="docs/flash.png" width="220" alt="Red, gold, green and steel inks"> | <img src="docs/black-and-red.png" width="220" alt="Grey shading with red accents"> | <img src="docs/black.png" width="220" alt="Grey shading only"> |
 
-## Complications
+## Weather
 
-There are four slots, at the top, right, bottom and left. All are empty until you fill them.
-
-<img src="docs/slots.png" width="320" alt="All four slots in use: rain and 12 degrees at the top, steps on the right, the date on a ribbon at the bottom and battery on the left">
-
-### Weather
-
-Put the current temperature in any slot and its icon becomes one of ten drawings.
+The current temperature sits under the star, next to one of ten drawings. Both come from the watch's own weather, so there's nothing to set up. If the watch has no weather data, the space stays empty.
 
 | <img src="art/weather_sun.svg" width="72" alt="A sun with alternating gold and red rays"> | <img src="art/weather_moon.svg" width="72" alt="A gold crescent moon and a small red star"> | <img src="art/weather_sun_cloud.svg" width="72" alt="A sun behind a cloud"> | <img src="art/weather_moon_cloud.svg" width="72" alt="A crescent moon behind a cloud"> | <img src="art/weather_cloud.svg" width="72" alt="A shaded cloud"> |
 | :---: | :---: | :---: | :---: | :---: |
@@ -44,13 +38,17 @@ Put the current temperature in any slot and its icon becomes one of ten drawings
 | :---: | :---: | :---: | :---: | :---: |
 | Rain | Thunderstorm | Snow and sleet | Fog and mist | Windy |
 
-The slot can't see which app filled it, so any text ending in a degree sign counts as weather. If the watch has no weather data, you get the app's own icon.
-
-### Ribbon
+## Date
 
 <img src="art/ribbon.svg" width="190" alt="A curled paper ribbon with red ends">
 
-The bottom slot writes its text on a ribbon. If you give it the day of the month, it adds the weekday, as in “Mon 28”. Weather keeps its drawing instead.
+The ribbon above 6 o’clock shows the weekday and the day of the month.
+
+## Complications
+
+There are two slots, on the left and right. Both are empty until you fill them, and each shows the icon and text its app provides.
+
+<img src="docs/slots.png" width="320" alt="Steps in the right slot and battery in the left, with rain and 12 degrees at the top and the date on a ribbon at the bottom">
 
 ## Always-on
 
