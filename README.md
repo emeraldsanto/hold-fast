@@ -8,9 +8,10 @@ It needs Wear OS 6 or newer and is designed for the Pixel Watch 2.
 
 ## The hands
 
-| <img src="art/dagger.svg" width="80" alt="A dagger with a red-tipped blade, a gold guard and a green wrapped grip"> | <img src="art/nail.svg" width="42" alt="A square iron nail with a gold head"> | <img src="art/needle.svg" width="24" alt="A slim steel tattoo needle with a gold collar and a red tip"> | <img src="art/star.svg" width="56" alt="A red and black nautical star"> |
+| Dagger | Nail | Needle | Nautical star |
 | :---: | :---: | :---: | :---: |
-| **Dagger**<br>Hour | **Nail**<br>Minute | **Needle**<br>Second | **Nautical star**<br>12 o’clock |
+| <img src="art/dagger.svg" width="80" alt="A dagger with a red-tipped blade, a gold guard and a green wrapped grip"> | <img src="art/nail.svg" width="42" alt="A square iron nail with a gold head"> | <img src="art/needle.svg" width="24" alt="A slim steel tattoo needle with a gold collar and a red tip"> | <img src="art/star.svg" width="56" alt="A red and black nautical star"> |
+| Hour | Minute | Second | 12 o’clock |
 
 The dagger sits on top, then the nail, then the needle. The needle ticks once a second, and you can turn it off.
 
@@ -28,21 +29,26 @@ Pick a paper and an ink separately, for nine combinations.
 
 ## Weather
 
-The current temperature sits under the star, next to one of ten drawings. Both come from the watch's own weather, so there's nothing to set up. If the watch has no weather data, the space stays empty. Tap it to open the Pixel Weather app.
+The current temperature sits under the star, next to one of ten drawings. Both come from the watch's own weather, so there's nothing to set up. Tap either one to open the weather app. If the watch has no weather data, the space stays empty.
 
-| <img src="art/weather_sun.svg" width="72" alt="A sun with alternating gold and red rays"> | <img src="art/weather_moon.svg" width="72" alt="A gold crescent moon and a small red star"> | <img src="art/weather_sun_cloud.svg" width="72" alt="A sun behind a cloud"> | <img src="art/weather_moon_cloud.svg" width="72" alt="A crescent moon behind a cloud"> | <img src="art/weather_cloud.svg" width="72" alt="A shaded cloud"> |
-| :---: | :---: | :---: | :---: | :---: |
-| Clear day | Clear night | Partly cloudy day | Partly cloudy night | Cloudy |
-
-| <img src="art/weather_rain.svg" width="72" alt="A cloud with three red drops"> | <img src="art/weather_storm.svg" width="72" alt="A cloud with a red lightning bolt"> | <img src="art/weather_snow.svg" width="72" alt="A cloud with three snowflakes"> | <img src="art/weather_fog.svg" width="72" alt="A cloud above two wavy lines"> | <img src="art/weather_wind.svg" width="72" alt="Three curling gusts of wind"> |
-| :---: | :---: | :---: | :---: | :---: |
-| Rain | Thunderstorm | Snow and sleet | Fog and mist | Windy |
+| Condition | Drawing |
+| --- | :---: |
+| Clear day | <img src="art/weather_sun.svg" width="48" alt="A sun with alternating gold and red rays"> |
+| Clear night | <img src="art/weather_moon.svg" width="48" alt="A gold crescent moon and a small red star"> |
+| Partly cloudy day | <img src="art/weather_sun_cloud.svg" width="48" alt="A sun behind a cloud"> |
+| Partly cloudy night | <img src="art/weather_moon_cloud.svg" width="48" alt="A crescent moon behind a cloud"> |
+| Cloudy | <img src="art/weather_cloud.svg" width="48" alt="A shaded cloud"> |
+| Rain | <img src="art/weather_rain.svg" width="48" alt="A cloud with three red drops"> |
+| Thunderstorm | <img src="art/weather_storm.svg" width="48" alt="A cloud with a red lightning bolt"> |
+| Snow and sleet | <img src="art/weather_snow.svg" width="48" alt="A cloud with three snowflakes"> |
+| Fog and mist | <img src="art/weather_fog.svg" width="48" alt="A cloud above two wavy lines"> |
+| Windy | <img src="art/weather_wind.svg" width="48" alt="Three curling gusts of wind"> |
 
 ## Date
 
 <img src="art/ribbon.svg" width="190" alt="A curled paper ribbon with red ends">
 
-The ribbon above 6 o’clock shows the weekday and the day of the month. Tap it to open your calendar.
+The ribbon above 6 o’clock shows the weekday and the day of the month. Tap it to open the calendar app.
 
 ## Complications
 
