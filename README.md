@@ -7,6 +7,8 @@ An American traditional tattoo watch face for Wear OS. A dagger points to the ho
 - Three papers: Flash paper, Shellac and Midnight
 - Three ink schemes: Full colour, Black and red, and Black
 - Four complication slots at the top, right, bottom and left, all empty until you fill them
+- Ten weather drawings, which replace the usual icon in any slot showing the current temperature
+- A ribbon in the bottom slot, which also adds the weekday to a date
 - An optional second hand
 - An optional rose behind the hands, off by default
 - An always-on mode that keeps only the linework
@@ -51,4 +53,4 @@ The drawings are original. Their style draws on contemporary American traditiona
 
 ## Licence
 
-Code is under the [MIT licence](LICENSE). The artwork in `art/`, and the images rendered from it, are under [CC BY 4.0](art/LICENSE).
+Code is under the [MIT licence](LICENSE). The artwork in `art/`, and the images rendered from it, are under [CC BY 4.0](art/LICENSE). The lettering is [Grenze Gotisch](https://github.com/Omnibus-Type/Grenze-Gotisch), fixed at one weight with full-height numbers, under the [SIL Open Font License](licenses/grenze-gotisch.txt).
