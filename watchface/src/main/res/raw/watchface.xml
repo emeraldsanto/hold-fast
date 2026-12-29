@@ -9,9 +9,6 @@
     The ambient variants make waking look like a tattoo going on: linework, then shading, then colour.
     Use durations and easing to stage them, not startOffset. Going to sleep, an offset hides the layer
     straight away, then flashes it back at full strength when the offset ends.
-
-    A slot can't see which app filled it, so it goes by the text. A trailing degree sign means weather, and
-    today's day of the month means the date. The weather drawing then comes from the WEATHER data source.
 -->
 <WatchFace width="450" height="450">
     <Metadata key="CLOCK_TYPE" value="ANALOG" />
