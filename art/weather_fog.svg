@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+  <!-- Fog and mist. -->
+  <g transform="translate(4 4)">
+    <path d="M10 47 C16 43 22 51 29 47 C36 43 42 51 54 46" fill="none" stroke="#F0E2C6" stroke-width="8.7" stroke-linecap="round"/>
+    <path d="M16 56 C22 52 28 60 35 56 C40 53 44 58 49 55" fill="none" stroke="#F0E2C6" stroke-width="8.7" stroke-linecap="round"/>
+    <path d="M10 47 C16 43 22 51 29 47 C36 43 42 51 54 46" fill="none" stroke="#14110F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M16 56 C22 52 28 60 35 56 C40 53 44 58 49 55" fill="none" stroke="#14110F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(0 -7)">
+    <g fill="#F0E2C6" stroke="#F0E2C6" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M15 43 C3 43 2 29 12 27.5 C11 15 25 11 31 19 C37 9 53 13 52 26 C63 27 62 43 51 43 Z"/></g>
+    <linearGradient id="fade1" gradientUnits="userSpaceOnUse" x1="0" y1="45" x2="0" y2="21"><stop offset="0" stop-color="#221E1B" stop-opacity="1"/><stop offset="0.3" stop-color="#221E1B" stop-opacity="0.85"/><stop offset="1" stop-color="#221E1B" stop-opacity="0"/></linearGradient>
+    <path d="M15 43 C3 43 2 29 12 27.5 C11 15 25 11 31 19 C37 9 53 13 52 26 C63 27 62 43 51 43 Z" fill="url(#fade1)"/>
+    <path d="M15 43 C3 43 2 29 12 27.5 C11 15 25 11 31 19 C37 9 53 13 52 26 C63 27 62 43 51 43 Z" fill="none" stroke="#14110F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M31 19 C34 22 35 25 34.5 28" fill="none" stroke="#14110F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12 27.5 C15 27 18 28 20 30" fill="none" stroke="#14110F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+</svg>
