@@ -459,7 +459,7 @@
                 <Image resource="ribbon_line" />
             </PartImage>
             <PartText x="0" y="0" width="190" height="84">
-                <TextCircular centerX="95" centerY="-71" width="254" height="254" startAngle="209" endAngle="151" direction="COUNTER_CLOCKWISE" align="CENTER" ellipsis="TRUE">
+                <TextCircular centerX="95" centerY="-71" width="248" height="248" startAngle="209" endAngle="151" direction="COUNTER_CLOCKWISE" align="CENTER" ellipsis="TRUE">
                     <Font family="grenze_gotisch" size="29" color="#14110F">
                         <Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY]" /></Template>
                     </Font>
