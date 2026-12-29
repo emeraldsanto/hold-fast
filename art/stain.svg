@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="450" viewBox="0 0 450 450">
+  <!-- The tea stain around the edge of the paper. -->
+  <defs>
+    <radialGradient id="stain" gradientUnits="userSpaceOnUse" cx="225" cy="225" r="225">
+      <stop offset="0.74" stop-color="#221E1B" stop-opacity="0"/><stop offset="1" stop-color="#221E1B" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <circle cx="225" cy="225" r="226" fill="url(#stain)"/>
+</svg>

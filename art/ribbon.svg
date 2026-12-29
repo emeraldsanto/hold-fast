@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="190" height="84" viewBox="0 0 190 84">
+  <!-- The ribbon in the bottom slot. Its curve is centred on the middle of the dial. -->
+  <g transform="translate(-130 -296)">
+    <g fill="#F0E2C6" stroke="#F0E2C6" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M172.2 320.3 A109 109 0 0 0 277.8 320.3 L293.8 349.2 A142 142 0 0 1 156.2 349.2 Z"/>
+    <path d="M185.1 318.9 L158.1 302 L154.3 318.8 L135.3 324.6 L172.3 349.3 Z"/>
+    <path d="M264.9 318.9 L291.9 302 L295.7 318.8 L314.7 324.6 L277.7 349.3 Z"/></g>
+    <path d="M185.1 318.9 L158.1 302 L154.3 318.8 L135.3 324.6 L172.3 349.3 Z" fill="#CC2A14"/>
+    <linearGradient id="fade1" gradientUnits="userSpaceOnUse" x1="166.31605465176364" y1="335.3684491073659" x2="150.7401938561192" y2="316.70322345192255"><stop offset="0" stop-color="#221E1B" stop-opacity="1"/><stop offset="0.35" stop-color="#221E1B" stop-opacity="0.9"/><stop offset="1" stop-color="#221E1B" stop-opacity="0"/></linearGradient>
+    <path d="M185.1 318.9 L158.1 302 L154.3 318.8 L135.3 324.6 L172.3 349.3 Z" fill="url(#fade1)"/>
+    <path d="M185.1 318.9 L158.1 302 L154.3 318.8 L135.3 324.6 L172.3 349.3 Z" fill="none" stroke="#14110F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M264.9 318.9 L291.9 302 L295.7 318.8 L314.7 324.6 L277.7 349.3 Z" fill="#CC2A14"/>
+    <linearGradient id="fade2" gradientUnits="userSpaceOnUse" x1="283.68394534823636" y1="335.3684491073659" x2="299.25980614388084" y2="316.70322345192255"><stop offset="0" stop-color="#221E1B" stop-opacity="1"/><stop offset="0.35" stop-color="#221E1B" stop-opacity="0.9"/><stop offset="1" stop-color="#221E1B" stop-opacity="0"/></linearGradient>
+    <path d="M264.9 318.9 L291.9 302 L295.7 318.8 L314.7 324.6 L277.7 349.3 Z" fill="url(#fade2)"/>
+    <path d="M264.9 318.9 L291.9 302 L295.7 318.8 L314.7 324.6 L277.7 349.3 Z" fill="none" stroke="#14110F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M172.2 320.3 A109 109 0 0 0 277.8 320.3 L293.8 349.2 A142 142 0 0 1 156.2 349.2 Z" fill="#F0E2C6"/>
+    <linearGradient id="fade3" gradientUnits="userSpaceOnUse" x1="164.39879746920786" y1="334.3274633924245" x2="188.4535369096579" y2="344.5380944953794"><stop offset="0" stop-color="#221E1B" stop-opacity="0.9"/><stop offset="1" stop-color="#221E1B" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fade4" gradientUnits="userSpaceOnUse" x1="285.60120253079214" y1="334.3274633924245" x2="261.5464630903421" y2="344.5380944953794"><stop offset="0" stop-color="#221E1B" stop-opacity="0.9"/><stop offset="1" stop-color="#221E1B" stop-opacity="0"/></linearGradient>
+    <path d="M172.2 320.3 A109 109 0 0 0 277.8 320.3 L293.8 349.2 A142 142 0 0 1 156.2 349.2 Z" fill="url(#fade3)"/>
+    <path d="M172.2 320.3 A109 109 0 0 0 277.8 320.3 L293.8 349.2 A142 142 0 0 1 156.2 349.2 Z" fill="url(#fade4)"/>
+    <path d="M172.2 320.3 A109 109 0 0 0 277.8 320.3 L293.8 349.2 A142 142 0 0 1 156.2 349.2 Z" fill="none" stroke="#14110F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

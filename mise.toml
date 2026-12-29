@@ -1,0 +1,7 @@
+[env]
+# Keeps every build signed with the same debug key. The watch refuses an update signed with a different one.
+ANDROID_USER_HOME = "{{env.HOME}}/.android"
+
+[tools]
+"aqua:linebender/resvg" = "0.51.0"
+java = "temurin-17.0.21.1+2"

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+  <!-- Snow, light or heavy, and sleet. -->
+  <g transform="translate(4 4)">
+    <path d="M18 42.5 L18 53.5 M13.2 45.2 L22.8 50.8 M13.2 50.8 L22.8 45.2 " fill="none" stroke="#F0E2C6" stroke-width="7.5" stroke-linecap="round"/>
+    <path d="M18 42.5 L18 53.5 M13.2 45.2 L22.8 50.8 M13.2 50.8 L22.8 45.2 " fill="none" stroke="#14110F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M33 47.5 L33 58.5 M28.2 50.2 L37.8 55.8 M28.2 55.8 L37.8 50.2 " fill="none" stroke="#F0E2C6" stroke-width="7.5" stroke-linecap="round"/>
+    <path d="M33 47.5 L33 58.5 M28.2 50.2 L37.8 55.8 M28.2 55.8 L37.8 50.2 " fill="none" stroke="#14110F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M48 42.5 L48 53.5 M43.2 45.2 L52.8 50.8 M43.2 50.8 L52.8 45.2 " fill="none" stroke="#F0E2C6" stroke-width="7.5" stroke-linecap="round"/>
+    <path d="M48 42.5 L48 53.5 M43.2 45.2 L52.8 50.8 M43.2 50.8 L52.8 45.2 " fill="none" stroke="#14110F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(0 -7)">
+    <g fill="#F0E2C6" stroke="#F0E2C6" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M15 43 C3 43 2 29 12 27.5 C11 15 25 11 31 19 C37 9 53 13 52 26 C63 27 62 43 51 43 Z"/></g>
+    <linearGradient id="fade1" gradientUnits="userSpaceOnUse" x1="0" y1="45" x2="0" y2="21"><stop offset="0" stop-color="#221E1B" stop-opacity="1"/><stop offset="0.3" stop-color="#221E1B" stop-opacity="0.85"/><stop offset="1" stop-color="#221E1B" stop-opacity="0"/></linearGradient>
+    <path d="M15 43 C3 43 2 29 12 27.5 C11 15 25 11 31 19 C37 9 53 13 52 26 C63 27 62 43 51 43 Z" fill="url(#fade1)"/>
+    <path d="M15 43 C3 43 2 29 12 27.5 C11 15 25 11 31 19 C37 9 53 13 52 26 C63 27 62 43 51 43 Z" fill="none" stroke="#14110F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M31 19 C34 22 35 25 34.5 28" fill="none" stroke="#14110F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12 27.5 C15 27 18 28 20 30" fill="none" stroke="#14110F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+</svg>

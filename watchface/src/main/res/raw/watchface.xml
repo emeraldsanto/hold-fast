@@ -1,0 +1,743 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Hold Fast. Every image is white and tinted here. See scripts/render-art.sh for how the layers are made.
+
+    Paper colours, in order: 0 ground, 1 hour marks and text, 2 bare paper inside the drawings,
+    3 stain around the edge.
+    Ink colours, in order: 0 gold, 1 red, 2 green, 3 steel. A transparent ink leaves bare paper.
+
+    The ambient variants make waking look like a tattoo going on: linework, then shading, then colour.
+    Use durations and easing to stage them, not startOffset. Going to sleep, an offset hides the layer
+    straight away, then flashes it back at full strength when the offset ends.
+
+    A slot can't see which app filled it, so it goes by the text. A trailing degree sign means weather, and
+    today's day of the month means the date. The weather drawing then comes from the WEATHER data source.
+-->
+<WatchFace width="450" height="450">
+    <Metadata key="CLOCK_TYPE" value="ANALOG" />
+    <Metadata key="PREVIEW_TIME" value="10:08:36" />
+
+    <UserConfigurations>
+        <ColorConfiguration id="paper" displayName="paper" defaultValue="flash">
+            <ColorOption id="flash" displayName="paper_flash" colors="#F0E2C6 #14110F #F0E2C6 #DCBA86" />
+            <ColorOption id="shellac" displayName="paper_shellac" colors="#E6BF62 #14110F #E6BF62 #D39D42" />
+            <ColorOption id="midnight" displayName="paper_midnight" colors="#000000 #EADBB5 #EADBB5 #000000" />
+        </ColorConfiguration>
+        <ColorConfiguration id="ink" displayName="ink" defaultValue="colour">
+            <ColorOption id="colour" displayName="ink_colour" colors="#DB9E35 #CC2A14 #5B8238 #8F9484" />
+            <ColorOption id="black_and_red" displayName="ink_black_and_red" colors="#00FFFFFF #CC2A14 #7D786E #A8A294" />
+            <ColorOption id="black" displayName="ink_black" colors="#00FFFFFF #6E6960 #7D786E #A8A294" />
+        </ColorConfiguration>
+        <BooleanConfiguration id="needle" displayName="needle" defaultValue="TRUE" />
+    </UserConfigurations>
+
+    <Scene backgroundColor="#000000">
+        <PartDraw name="ground" x="0" y="0" width="450" height="450">
+            <Variant mode="AMBIENT" target="alpha" value="0" duration="0.1" />
+            <Rectangle x="0" y="0" width="450" height="450">
+                <Fill color="[CONFIGURATION.paper.0]" />
+            </Rectangle>
+        </PartDraw>
+
+        <PartImage name="stain" x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.paper.3]">
+            <Variant mode="AMBIENT" target="alpha" value="0" duration="0.1" />
+            <Image resource="stain_shade" />
+        </PartImage>
+
+        <PartImage name="dots" x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.paper.1]">
+            <Variant mode="AMBIENT" target="alpha" value="0" duration="0.1" />
+            <Image resource="dots_line" />
+        </PartImage>
+        <PartImage name="ticks" x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.paper.1]">
+            <Variant mode="AMBIENT" target="alpha" value="0" duration="0.1" />
+            <Image resource="ticks_line" />
+        </PartImage>
+        <PartImage name="ticks_ambient" x="0" y="0" width="450" height="450" alpha="0" tintColor="#D8CCB0">
+            <Variant mode="AMBIENT" target="alpha" value="255" duration="0.1" />
+            <Image resource="ticks_line" />
+        </PartImage>
+
+        <Group name="star" x="197" y="6" width="56" height="56">
+            <PartImage name="occluder" x="0" y="0" width="56" height="56" alpha="0" tintColor="#000000">
+                <Variant mode="AMBIENT" target="alpha" value="255" duration="0.1" />
+                <Image resource="star_paper" />
+            </PartImage>
+            <PartImage name="paper" x="0" y="0" width="56" height="56" tintColor="[CONFIGURATION.paper.2]">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.1" />
+                <Image resource="star_paper" />
+            </PartImage>
+            <PartImage name="red" x="0" y="0" width="56" height="56" tintColor="[CONFIGURATION.ink.1]">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0" interpolation="EASE_IN" />
+                <Image resource="star_red" />
+            </PartImage>
+            <PartImage name="shade" x="0" y="0" width="56" height="56" tintColor="#14110F">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.8" interpolation="EASE_IN" />
+                <Image resource="star_shade" />
+            </PartImage>
+            <PartImage name="line" x="0" y="0" width="56" height="56" tintColor="#14110F">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.1" />
+                <Image resource="star_line" />
+            </PartImage>
+            <PartImage name="line_ambient" x="0" y="0" width="56" height="56" alpha="0" tintColor="#D8CCB0">
+                <Variant mode="AMBIENT" target="alpha" value="255" duration="0.1" />
+                <Image resource="star_line" />
+            </PartImage>
+        </Group>
+
+        <Condition>
+            <Expressions>
+                <Expression name="hasWeather"><![CDATA[[WEATHER.IS_AVAILABLE]]]></Expression>
+            </Expressions>
+            <Compare expression="hasWeather">
+                <Group name="weather" x="123" y="70" width="204" height="84">
+                    <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0" interpolation="EASE_IN" />
+                    <Launch target="com.google.android.apps.weather" />
+                    <Condition>
+                        <Expressions>
+                            <Expression name="sun"><![CDATA[([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) && [WEATHER.IS_DAY]]]></Expression>
+                            <Expression name="moon"><![CDATA[[WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8]]></Expression>
+                            <Expression name="sun_cloud"><![CDATA[[WEATHER.CONDITION] == 14 && [WEATHER.IS_DAY]]]></Expression>
+                            <Expression name="moon_cloud"><![CDATA[[WEATHER.CONDITION] == 14]]></Expression>
+                            <Expression name="cloud"><![CDATA[[WEATHER.CONDITION] == 2]]></Expression>
+                            <Expression name="rain"><![CDATA[[WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 12]]></Expression>
+                            <Expression name="storm"><![CDATA[[WEATHER.CONDITION] == 9]]></Expression>
+                            <Expression name="snow"><![CDATA[[WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 11]]></Expression>
+                            <Expression name="fog"><![CDATA[[WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13]]></Expression>
+                            <Expression name="wind"><![CDATA[[WEATHER.CONDITION] == 15]]></Expression>
+                        </Expressions>
+                        <Compare expression="sun">
+                            <Group name="sun" x="66" y="1" width="72" height="72">
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="[CONFIGURATION.paper.2]">
+                                    <Image resource="weather_sun_paper" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="[CONFIGURATION.ink.0]">
+                                    <Image resource="weather_sun_gold" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="[CONFIGURATION.ink.1]">
+                                    <Image resource="weather_sun_red" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="#221E1B">
+                                    <Image resource="weather_sun_shade" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="#14110F">
+                                    <Image resource="weather_sun_line" />
+                                </PartImage>
+                            </Group>
+                        </Compare>
+                        <Compare expression="moon">
+                            <Group name="moon" x="66" y="1" width="72" height="72">
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="[CONFIGURATION.paper.2]">
+                                    <Image resource="weather_moon_paper" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="[CONFIGURATION.ink.0]">
+                                    <Image resource="weather_moon_gold" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="[CONFIGURATION.ink.1]">
+                                    <Image resource="weather_moon_red" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="#221E1B">
+                                    <Image resource="weather_moon_shade" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="#14110F">
+                                    <Image resource="weather_moon_line" />
+                                </PartImage>
+                            </Group>
+                        </Compare>
+                        <Compare expression="sun_cloud">
+                            <Group name="sun_cloud" x="66" y="1" width="72" height="72">
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="[CONFIGURATION.paper.2]">
+                                    <Image resource="weather_sun_cloud_paper" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="[CONFIGURATION.ink.0]">
+                                    <Image resource="weather_sun_cloud_gold" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="[CONFIGURATION.ink.1]">
+                                    <Image resource="weather_sun_cloud_red" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="#221E1B">
+                                    <Image resource="weather_sun_cloud_shade" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="#14110F">
+                                    <Image resource="weather_sun_cloud_line" />
+                                </PartImage>
+                            </Group>
+                        </Compare>
+                        <Compare expression="moon_cloud">
+                            <Group name="moon_cloud" x="66" y="1" width="72" height="72">
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="[CONFIGURATION.paper.2]">
+                                    <Image resource="weather_moon_cloud_paper" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="[CONFIGURATION.ink.0]">
+                                    <Image resource="weather_moon_cloud_gold" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="[CONFIGURATION.ink.1]">
+                                    <Image resource="weather_moon_cloud_red" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="#221E1B">
+                                    <Image resource="weather_moon_cloud_shade" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="#14110F">
+                                    <Image resource="weather_moon_cloud_line" />
+                                </PartImage>
+                            </Group>
+                        </Compare>
+                        <Compare expression="cloud">
+                            <Group name="cloud" x="66" y="1" width="72" height="72">
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="[CONFIGURATION.paper.2]">
+                                    <Image resource="weather_cloud_paper" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="#221E1B">
+                                    <Image resource="weather_cloud_shade" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="#14110F">
+                                    <Image resource="weather_cloud_line" />
+                                </PartImage>
+                            </Group>
+                        </Compare>
+                        <Compare expression="rain">
+                            <Group name="rain" x="66" y="1" width="72" height="72">
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="[CONFIGURATION.paper.2]">
+                                    <Image resource="weather_rain_paper" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="[CONFIGURATION.ink.1]">
+                                    <Image resource="weather_rain_red" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="#221E1B">
+                                    <Image resource="weather_rain_shade" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="#14110F">
+                                    <Image resource="weather_rain_line" />
+                                </PartImage>
+                            </Group>
+                        </Compare>
+                        <Compare expression="storm">
+                            <Group name="storm" x="66" y="1" width="72" height="72">
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="[CONFIGURATION.paper.2]">
+                                    <Image resource="weather_storm_paper" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="[CONFIGURATION.ink.1]">
+                                    <Image resource="weather_storm_red" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="#221E1B">
+                                    <Image resource="weather_storm_shade" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="#14110F">
+                                    <Image resource="weather_storm_line" />
+                                </PartImage>
+                            </Group>
+                        </Compare>
+                        <Compare expression="snow">
+                            <Group name="snow" x="66" y="1" width="72" height="72">
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="[CONFIGURATION.paper.2]">
+                                    <Image resource="weather_snow_paper" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="#221E1B">
+                                    <Image resource="weather_snow_shade" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="#14110F">
+                                    <Image resource="weather_snow_line" />
+                                </PartImage>
+                            </Group>
+                        </Compare>
+                        <Compare expression="fog">
+                            <Group name="fog" x="66" y="1" width="72" height="72">
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="[CONFIGURATION.paper.2]">
+                                    <Image resource="weather_fog_paper" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="#221E1B">
+                                    <Image resource="weather_fog_shade" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="#14110F">
+                                    <Image resource="weather_fog_line" />
+                                </PartImage>
+                            </Group>
+                        </Compare>
+                        <Compare expression="wind">
+                            <Group name="wind" x="66" y="1" width="72" height="72">
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="[CONFIGURATION.paper.2]">
+                                    <Image resource="weather_wind_paper" />
+                                </PartImage>
+                                <PartImage x="0" y="0" width="72" height="72" tintColor="#14110F">
+                                    <Image resource="weather_wind_line" />
+                                </PartImage>
+                            </Group>
+                        </Compare>
+                    </Condition>
+                    <PartText x="138" y="13" width="66" height="48">
+                        <Text align="START" ellipsis="TRUE" isAutoSize="TRUE">
+                            <Font family="grenze_gotisch" size="33" color="[CONFIGURATION.paper.1]">
+                                <Template>%d°<Parameter expression="[WEATHER.TEMPERATURE]" /></Template>
+                            </Font>
+                        </Text>
+                    </PartText>
+                </Group>
+            </Compare>
+        </Condition>
+
+        <ComplicationSlot name="right" slotId="1" displayName="slot_right" x="300" y="183" width="84" height="84" supportedTypes="SHORT_TEXT RANGED_VALUE GOAL_PROGRESS MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+            <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+            <BoundingOval x="0" y="0" width="84" height="84" />
+            <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0" interpolation="EASE_IN" />
+            <Complication type="SHORT_TEXT">
+                <Condition>
+                    <Expressions>
+                        <Expression name="hasIcon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
+                        <Expression name="hasTitle"><![CDATA[[COMPLICATION.TITLE] != null]]></Expression>
+                    </Expressions>
+                    <Compare expression="hasIcon">
+                        <Group name="icon_and_text" x="0" y="0" width="84" height="84">
+                            <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.paper.1]">
+                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                            </PartImage>
+                            <PartText x="0" y="34" width="84" height="44">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="31" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Group>
+                    </Compare>
+                    <Compare expression="hasTitle">
+                        <Group name="title_and_text" x="0" y="0" width="84" height="84">
+                            <PartText x="0" y="8" width="84" height="32">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="22" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                            <PartText x="0" y="32" width="84" height="44">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="31" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Group>
+                    </Compare>
+                    <Default>
+                        <Group name="text" x="0" y="0" width="84" height="84">
+                            <PartText x="0" y="20" width="84" height="44">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="31" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Group>
+                    </Default>
+                </Condition>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <Condition>
+                    <Expressions>
+                        <Expression name="hasIcon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
+                        <Expression name="hasTitle"><![CDATA[[COMPLICATION.TITLE] != null]]></Expression>
+                    </Expressions>
+                    <Compare expression="hasIcon">
+                        <Group name="icon_and_text" x="0" y="0" width="84" height="84">
+                            <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.paper.1]">
+                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                            </PartImage>
+                            <PartText x="0" y="34" width="84" height="44">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="31" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Group>
+                    </Compare>
+                    <Compare expression="hasTitle">
+                        <Group name="title_and_text" x="0" y="0" width="84" height="84">
+                            <PartText x="0" y="8" width="84" height="32">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="22" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                            <PartText x="0" y="32" width="84" height="44">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="31" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Group>
+                    </Compare>
+                    <Default>
+                        <Group name="text" x="0" y="0" width="84" height="84">
+                            <PartText x="0" y="20" width="84" height="44">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="31" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Group>
+                    </Default>
+                </Condition>
+            </Complication>
+            <Complication type="GOAL_PROGRESS">
+                <Condition>
+                    <Expressions>
+                        <Expression name="hasIcon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
+                        <Expression name="hasTitle"><![CDATA[[COMPLICATION.TITLE] != null]]></Expression>
+                    </Expressions>
+                    <Compare expression="hasIcon">
+                        <Group name="icon_and_text" x="0" y="0" width="84" height="84">
+                            <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.paper.1]">
+                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                            </PartImage>
+                            <PartText x="0" y="34" width="84" height="44">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="31" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Group>
+                    </Compare>
+                    <Compare expression="hasTitle">
+                        <Group name="title_and_text" x="0" y="0" width="84" height="84">
+                            <PartText x="0" y="8" width="84" height="32">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="22" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                            <PartText x="0" y="32" width="84" height="44">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="31" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Group>
+                    </Compare>
+                    <Default>
+                        <Group name="text" x="0" y="0" width="84" height="84">
+                            <PartText x="0" y="20" width="84" height="44">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="31" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Group>
+                    </Default>
+                </Condition>
+            </Complication>
+            <Complication type="MONOCHROMATIC_IMAGE">
+                <PartImage x="18" y="18" width="48" height="48" tintColor="[CONFIGURATION.paper.1]">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+            <Complication type="SMALL_IMAGE">
+                <PartImage x="18" y="18" width="48" height="48">
+                    <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+                </PartImage>
+            </Complication>
+        </ComplicationSlot>
+
+        <Group name="ribbon" x="130" y="296" width="190" height="84">
+            <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0" interpolation="EASE_IN" />
+            <Launch target="CALENDAR" />
+            <PartImage x="0" y="0" width="190" height="84" tintColor="[CONFIGURATION.paper.2]">
+                <Image resource="ribbon_paper" />
+            </PartImage>
+            <PartImage x="0" y="0" width="190" height="84" tintColor="[CONFIGURATION.ink.1]">
+                <Image resource="ribbon_red" />
+            </PartImage>
+            <PartImage x="0" y="0" width="190" height="84" tintColor="#221E1B">
+                <Image resource="ribbon_shade" />
+            </PartImage>
+            <PartImage x="0" y="0" width="190" height="84" tintColor="#14110F">
+                <Image resource="ribbon_line" />
+            </PartImage>
+            <PartText x="0" y="0" width="190" height="84">
+                <TextCircular centerX="95" centerY="-71" width="254" height="254" startAngle="209" endAngle="151" direction="COUNTER_CLOCKWISE" align="CENTER" ellipsis="TRUE">
+                    <Font family="grenze_gotisch" size="29" color="#14110F">
+                        <Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY]" /></Template>
+                    </Font>
+                </TextCircular>
+            </PartText>
+        </Group>
+
+        <ComplicationSlot name="left" slotId="3" displayName="slot_left" x="66" y="183" width="84" height="84" supportedTypes="SHORT_TEXT RANGED_VALUE GOAL_PROGRESS MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+            <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+            <BoundingOval x="0" y="0" width="84" height="84" />
+            <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0" interpolation="EASE_IN" />
+            <Complication type="SHORT_TEXT">
+                <Condition>
+                    <Expressions>
+                        <Expression name="hasIcon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
+                        <Expression name="hasTitle"><![CDATA[[COMPLICATION.TITLE] != null]]></Expression>
+                    </Expressions>
+                    <Compare expression="hasIcon">
+                        <Group name="icon_and_text" x="0" y="0" width="84" height="84">
+                            <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.paper.1]">
+                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                            </PartImage>
+                            <PartText x="0" y="34" width="84" height="44">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="31" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Group>
+                    </Compare>
+                    <Compare expression="hasTitle">
+                        <Group name="title_and_text" x="0" y="0" width="84" height="84">
+                            <PartText x="0" y="8" width="84" height="32">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="22" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                            <PartText x="0" y="32" width="84" height="44">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="31" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Group>
+                    </Compare>
+                    <Default>
+                        <Group name="text" x="0" y="0" width="84" height="84">
+                            <PartText x="0" y="20" width="84" height="44">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="31" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Group>
+                    </Default>
+                </Condition>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <Condition>
+                    <Expressions>
+                        <Expression name="hasIcon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
+                        <Expression name="hasTitle"><![CDATA[[COMPLICATION.TITLE] != null]]></Expression>
+                    </Expressions>
+                    <Compare expression="hasIcon">
+                        <Group name="icon_and_text" x="0" y="0" width="84" height="84">
+                            <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.paper.1]">
+                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                            </PartImage>
+                            <PartText x="0" y="34" width="84" height="44">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="31" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Group>
+                    </Compare>
+                    <Compare expression="hasTitle">
+                        <Group name="title_and_text" x="0" y="0" width="84" height="84">
+                            <PartText x="0" y="8" width="84" height="32">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="22" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                            <PartText x="0" y="32" width="84" height="44">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="31" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Group>
+                    </Compare>
+                    <Default>
+                        <Group name="text" x="0" y="0" width="84" height="84">
+                            <PartText x="0" y="20" width="84" height="44">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="31" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Group>
+                    </Default>
+                </Condition>
+            </Complication>
+            <Complication type="GOAL_PROGRESS">
+                <Condition>
+                    <Expressions>
+                        <Expression name="hasIcon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
+                        <Expression name="hasTitle"><![CDATA[[COMPLICATION.TITLE] != null]]></Expression>
+                    </Expressions>
+                    <Compare expression="hasIcon">
+                        <Group name="icon_and_text" x="0" y="0" width="84" height="84">
+                            <PartImage x="28" y="10" width="28" height="28" tintColor="[CONFIGURATION.paper.1]">
+                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                            </PartImage>
+                            <PartText x="0" y="34" width="84" height="44">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="31" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Group>
+                    </Compare>
+                    <Compare expression="hasTitle">
+                        <Group name="title_and_text" x="0" y="0" width="84" height="84">
+                            <PartText x="0" y="8" width="84" height="32">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="22" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                            <PartText x="0" y="32" width="84" height="44">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="31" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Group>
+                    </Compare>
+                    <Default>
+                        <Group name="text" x="0" y="0" width="84" height="84">
+                            <PartText x="0" y="20" width="84" height="44">
+                                <Text align="CENTER" ellipsis="TRUE" isAutoSize="TRUE">
+                                    <Font family="grenze_gotisch" size="31" color="[CONFIGURATION.paper.1]">
+                                        <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Group>
+                    </Default>
+                </Condition>
+            </Complication>
+            <Complication type="MONOCHROMATIC_IMAGE">
+                <PartImage x="18" y="18" width="48" height="48" tintColor="[CONFIGURATION.paper.1]">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+            <Complication type="SMALL_IMAGE">
+                <PartImage x="18" y="18" width="48" height="48">
+                    <Image resource="[COMPLICATION.SMALL_IMAGE]" />
+                </PartImage>
+            </Complication>
+        </ComplicationSlot>
+
+        <BooleanConfiguration id="needle">
+            <BooleanOption id="TRUE">
+                <Group name="needle" x="210" y="20" width="30" height="286" pivotX="0.5" pivotY="0.716783">
+                    <Transform target="angle" value="[SECOND] * 6" />
+                    <PartImage name="paper" x="0" y="0" width="30" height="286" tintColor="[CONFIGURATION.paper.2]">
+                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.1" />
+                        <Image resource="needle_paper" />
+                    </PartImage>
+                    <PartImage name="steel" x="0" y="0" width="30" height="286" tintColor="[CONFIGURATION.ink.3]">
+                        <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0" interpolation="EASE_IN" />
+                        <Image resource="needle_steel" />
+                    </PartImage>
+                    <PartImage name="gold" x="0" y="0" width="30" height="286" tintColor="[CONFIGURATION.ink.0]">
+                        <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0" interpolation="EASE_IN" />
+                        <Image resource="needle_gold" />
+                    </PartImage>
+                    <PartImage name="red" x="0" y="0" width="30" height="286" tintColor="[CONFIGURATION.ink.1]">
+                        <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0" interpolation="EASE_IN" />
+                        <Image resource="needle_red" />
+                    </PartImage>
+                    <PartImage name="shade" x="0" y="0" width="30" height="286" tintColor="#14110F">
+                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.8" interpolation="EASE_IN" />
+                        <Image resource="needle_shade" />
+                    </PartImage>
+                    <PartImage name="line" x="0" y="0" width="30" height="286" tintColor="#14110F">
+                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.1" />
+                        <Image resource="needle_line" />
+                    </PartImage>
+                </Group>
+            </BooleanOption>
+        </BooleanConfiguration>
+
+        <Group name="nail" x="199" y="32" width="52" height="268" pivotX="0.5" pivotY="0.720149">
+            <Transform target="angle" value="[MINUTE] * 6" />
+            <PartImage name="occluder" x="0" y="0" width="52" height="268" alpha="0" tintColor="#000000">
+                <Variant mode="AMBIENT" target="alpha" value="255" duration="0.1" />
+                <Image resource="nail_paper" />
+            </PartImage>
+            <PartImage name="paper" x="0" y="0" width="52" height="268" tintColor="[CONFIGURATION.paper.2]">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.1" />
+                <Image resource="nail_paper" />
+            </PartImage>
+            <PartImage name="steel" x="0" y="0" width="52" height="268" tintColor="[CONFIGURATION.ink.3]">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0" interpolation="EASE_IN" />
+                <Image resource="nail_steel" />
+            </PartImage>
+            <PartImage name="gold" x="0" y="0" width="52" height="268" tintColor="[CONFIGURATION.ink.0]">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0" interpolation="EASE_IN" />
+                <Image resource="nail_gold" />
+            </PartImage>
+            <PartImage name="shade" x="0" y="0" width="52" height="268" tintColor="#14110F">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.8" interpolation="EASE_IN" />
+                <Image resource="nail_shade" />
+            </PartImage>
+            <PartImage name="line" x="0" y="0" width="52" height="268" tintColor="#14110F">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.1" />
+                <Image resource="nail_line" />
+            </PartImage>
+            <PartImage name="line_ambient" x="0" y="0" width="52" height="268" alpha="0" tintColor="#D8CCB0">
+                <Variant mode="AMBIENT" target="alpha" value="255" duration="0.1" />
+                <Image resource="nail_line" />
+            </PartImage>
+        </Group>
+
+        <Group name="dagger" x="175" y="67" width="100" height="242" pivotX="0.5" pivotY="0.652893">
+            <Transform target="angle" value="[HOUR_0_11] * 30 + [MINUTE] * 0.5" />
+            <PartImage name="occluder" x="0" y="0" width="100" height="242" alpha="0" tintColor="#000000">
+                <Variant mode="AMBIENT" target="alpha" value="255" duration="0.1" />
+                <Image resource="dagger_paper" />
+            </PartImage>
+            <PartImage name="paper" x="0" y="0" width="100" height="242" tintColor="[CONFIGURATION.paper.2]">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.1" />
+                <Image resource="dagger_paper" />
+            </PartImage>
+            <PartImage name="steel" x="0" y="0" width="100" height="242" tintColor="[CONFIGURATION.ink.3]">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0" interpolation="EASE_IN" />
+                <Image resource="dagger_steel" />
+            </PartImage>
+            <PartImage name="gold" x="0" y="0" width="100" height="242" tintColor="[CONFIGURATION.ink.0]">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0" interpolation="EASE_IN" />
+                <Image resource="dagger_gold" />
+            </PartImage>
+            <PartImage name="red" x="0" y="0" width="100" height="242" tintColor="[CONFIGURATION.ink.1]">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0" interpolation="EASE_IN" />
+                <Image resource="dagger_red" />
+            </PartImage>
+            <PartImage name="green" x="0" y="0" width="100" height="242" tintColor="[CONFIGURATION.ink.2]">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0" interpolation="EASE_IN" />
+                <Image resource="dagger_green" />
+            </PartImage>
+            <PartImage name="shade" x="0" y="0" width="100" height="242" tintColor="#14110F">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.8" interpolation="EASE_IN" />
+                <Image resource="dagger_shade" />
+            </PartImage>
+            <PartImage name="line" x="0" y="0" width="100" height="242" tintColor="#14110F">
+                <Variant mode="AMBIENT" target="alpha" value="0" duration="0.1" />
+                <Image resource="dagger_line" />
+            </PartImage>
+            <PartImage name="line_ambient" x="0" y="0" width="100" height="242" alpha="0" tintColor="#D8CCB0">
+                <Variant mode="AMBIENT" target="alpha" value="255" duration="0.1" />
+                <Image resource="dagger_line" />
+            </PartImage>
+        </Group>
+    </Scene>
+</WatchFace>

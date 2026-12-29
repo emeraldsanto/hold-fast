@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hold Fast</string>
+    <string name="ink">Ink</string>
+    <string name="ink_black">Black</string>
+    <string name="ink_black_and_red">Black and red</string>
+    <string name="ink_colour">Full colour</string>
+    <string name="needle">Second hand</string>
+    <string name="paper">Paper</string>
+    <string name="paper_flash">Flash paper</string>
+    <string name="paper_midnight">Midnight</string>
+    <string name="paper_shellac">Shellac</string>
+    <string name="slot_left">Left</string>
+    <string name="slot_right">Right</string>
+</resources>

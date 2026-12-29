@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="268" viewBox="0 0 52 268">
+  <!-- Minute hand. Points up and pivots at (26, 193). -->
+  <defs>
+    <linearGradient id="l" gradientUnits="userSpaceOnUse" x1="18" y1="0" x2="25" y2="0"><stop offset="0" stop-color="#221E1B" stop-opacity="0.9"/><stop offset="0.3" stop-color="#221E1B" stop-opacity="0.5"/><stop offset="0.8" stop-color="#221E1B" stop-opacity="0"/><stop offset="1" stop-color="#221E1B" stop-opacity="0"/></linearGradient>
+    <linearGradient id="r" gradientUnits="userSpaceOnUse" x1="25" y1="0" x2="34" y2="0"><stop offset="0" stop-color="#221E1B" stop-opacity="1"/><stop offset="0.45" stop-color="#221E1B" stop-opacity="1"/><stop offset="1" stop-color="#221E1B" stop-opacity="0.35"/></linearGradient>
+    <linearGradient id="t" gradientUnits="userSpaceOnUse" x1="26" y1="8" x2="26" y2="64"><stop offset="0" stop-color="#221E1B" stop-opacity="1"/><stop offset="0.4" stop-color="#221E1B" stop-opacity="0.95"/><stop offset="1" stop-color="#221E1B" stop-opacity="0"/></linearGradient>
+    <linearGradient id="b" gradientUnits="userSpaceOnUse" x1="26" y1="238" x2="26" y2="196"><stop offset="0" stop-color="#221E1B" stop-opacity="1"/><stop offset="0.25" stop-color="#221E1B" stop-opacity="0.9"/><stop offset="1" stop-color="#221E1B" stop-opacity="0"/></linearGradient>
+    <linearGradient id="h" gradientUnits="userSpaceOnUse" x1="38" y1="258" x2="20" y2="238"><stop offset="0" stop-color="#221E1B" stop-opacity="1"/><stop offset="0.3" stop-color="#221E1B" stop-opacity="0.9"/><stop offset="0.75" stop-color="#221E1B" stop-opacity="0"/><stop offset="1" stop-color="#221E1B" stop-opacity="0"/></linearGradient>
+  </defs>
+  <g>
+    <g fill="#F0E2C6" stroke="#F0E2C6" stroke-width="8" stroke-linejoin="round"><path d="M26 8 L31.500 36 L35 238 L17 238 L20.500 36 Z"/><path d="M9 243 C10 236.500 18 235 26 235 C34 235 42 236.500 43 243 C44 249 40 252 36 254.500 L31 259 L21 259 L16 254.500 C12 252 8 249 9 243 Z"/></g>
+    <path d="M26 8 L31.500 36 L35 238 L17 238 L20.500 36 Z" fill="#8F9484"/>
+    <path d="M9 243 C10 236.500 18 235 26 235 C34 235 42 236.500 43 243 C44 249 40 252 36 254.500 L31 259 L21 259 L16 254.500 C12 252 8 249 9 243 Z" fill="#DB9E35"/>
+    <path d="M26 8 L20.500 36 L17 238 L24.500 238 L25.500 36 Z" fill="url(#l)"/>
+    <path d="M26 8 L31.500 36 L35 238 L24.500 238 L25.500 36 Z" fill="url(#r)"/>
+    <path d="M26 8 L31.500 36 L35 238 L17 238 L20.500 36 Z" fill="url(#t)"/>
+    <path d="M26 8 L31.500 36 L35 238 L17 238 L20.500 36 Z" fill="url(#b)"/>
+    <path d="M9 243 C10 236.500 18 235 26 235 C34 235 42 236.500 43 243 C44 249 40 252 36 254.500 L31 259 L21 259 L16 254.500 C12 252 8 249 9 243 Z" fill="url(#h)"/>
+    <g fill="none" stroke="#14110F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M26 8 L31.500 36 L35 238 L17 238 L20.500 36 Z"/>
+    <path d="M9 243 C10 236.500 18 235 26 235 C34 235 42 236.500 43 243 C44 249 40 252 36 254.500 L31 259 L21 259 L16 254.500 C12 252 8 249 9 243 Z"/></g>
+    <g fill="none" stroke="#14110F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 249 L20 246 L32 246 L40 249 M20 246 L21 258 M32 246 L31 258"/></g>
+  </g>
+</svg>
