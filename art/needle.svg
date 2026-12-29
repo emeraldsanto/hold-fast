@@ -1,8 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="282" viewBox="0 0 24 282">
-  <!-- Second hand: a tattoo needle with its loop as the counterweight. Points up and pivots at (12, 205). -->
-  <g fill="none" stroke="#CC2A14" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 5 L12 28" stroke-width="1.6"/>
-    <path d="M12 26 L12 256" stroke-width="2.6"/>
-    <path d="M12 256 C5 259 5 274 12 275.500 C19 274 19 259 12 256 Z" stroke-width="2.4"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="286" viewBox="0 0 30 286">
+  <!-- Second hand: a tattoo needle with its loop as the counterweight. Points up and pivots at (15, 205). -->
+  <defs>
+    <linearGradient id="b" gradientUnits="userSpaceOnUse" x1="13.0" y1="0" x2="17.0" y2="0"><stop offset="0" stop-color="#221E1B" stop-opacity="0"/><stop offset="0.45" stop-color="#221E1B" stop-opacity="0"/><stop offset="1" stop-color="#221E1B" stop-opacity="0.95"/></linearGradient>
+    <linearGradient id="t" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="18" y2="0"><stop offset="0" stop-color="#221E1B" stop-opacity="0"/><stop offset="0.4" stop-color="#221E1B" stop-opacity="0"/><stop offset="1" stop-color="#221E1B" stop-opacity="0.85"/></linearGradient>
+  </defs>
+  <g>
+    <g fill="#F0E2C6" stroke="#F0E2C6" stroke-width="6" stroke-linejoin="round" fill-rule="evenodd"><path d="M15 5 C15.9 18 17.6 32 18 46 L12 46 C12.4 32 14.1 18 15 5 Z"/><path d="M11 45 L19 45 L18.6 58 L11.4 58 Z"/><path d="M13.0 57 L17.0 57 L17.0 262 L13.0 262 Z"/><path d="M6.4 270 a8.6 9.89 0 1 0 17.2 0 a8.6 9.89 0 1 0 -17.2 0 Z M11.4 270 a3.6 4.14 0 1 0 7.2 0 a3.6 4.14 0 1 0 -7.2 0 Z"/></g>
+    <path d="M13.0 57 L17.0 57 L17.0 262 L13.0 262 Z" fill="#8F9484"/>
+    <path d="M6.4 270 a8.6 9.89 0 1 0 17.2 0 a8.6 9.89 0 1 0 -17.2 0 Z M11.4 270 a3.6 4.14 0 1 0 7.2 0 a3.6 4.14 0 1 0 -7.2 0 Z" fill="#8F9484" fill-rule="evenodd"/>
+    <path d="M15 5 C15.9 18 17.6 32 18 46 L12 46 C12.4 32 14.1 18 15 5 Z" fill="#CC2A14"/>
+    <path d="M11 45 L19 45 L18.6 58 L11.4 58 Z" fill="#DB9E35"/>
+    <path d="M13.0 57 L17.0 57 L17.0 262 L13.0 262 Z" fill="url(#b)"/>
+    <path d="M15 5 C15.9 18 17.6 32 18 46 L12 46 C12.4 32 14.1 18 15 5 Z" fill="url(#t)"/>
+    <g fill="none" stroke="#14110F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.0 57 L17.0 57 L17.0 262 L13.0 262 Z"/>
+    <path d="M15 5 C15.9 18 17.6 32 18 46 L12 46 C12.4 32 14.1 18 15 5 Z"/>
+    <path d="M11 45 L19 45 L18.6 58 L11.4 58 Z"/>
+    <path d="M6.4 270 a8.6 9.89 0 1 0 17.2 0 a8.6 9.89 0 1 0 -17.2 0 Z M11.4 270 a3.6 4.14 0 1 0 7.2 0 a3.6 4.14 0 1 0 -7.2 0 Z"/></g>
   </g>
 </svg>

@@ -2,7 +2,7 @@
 
 An American traditional tattoo watch face for Wear OS. A dagger points to the hour, a nail to the minute and a tattoo needle to the second.
 
-<img src="watchface/src/main/res/drawable-nodpi/preview.png" width="240" alt="A dagger with a red-tipped blade, an iron nail and a thin red needle on a tea-stained paper dial">
+<img src="watchface/src/main/res/drawable-nodpi/preview.png" width="240" alt="A dagger with a red-tipped blade, an iron nail and a steel tattoo needle on a tea-stained paper dial">
 
 - Three papers: Flash paper, Shellac and Midnight
 - Three ink schemes: Full colour, Black and red, and Black

@@ -869,11 +869,33 @@
 
         <BooleanConfiguration id="needle">
             <BooleanOption id="TRUE">
-                <AnalogClock x="0" y="0" width="450" height="450">
-                    <SecondHand resource="needle_red" x="213" y="20" width="24" height="282" pivotX="0.5" pivotY="0.726950" tintColor="[CONFIGURATION.ink.1]">
+                <Group name="needle" x="210" y="20" width="30" height="286" pivotX="0.5" pivotY="0.716783">
+                    <Transform target="angle" value="[SECOND] * 6" />
+                    <PartImage name="paper" x="0" y="0" width="30" height="286" tintColor="[CONFIGURATION.paper.2]">
                         <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
-                    </SecondHand>
-                </AnalogClock>
+                        <Image resource="needle_paper" />
+                    </PartImage>
+                    <PartImage name="steel" x="0" y="0" width="30" height="286" tintColor="[CONFIGURATION.ink.3]">
+                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
+                        <Image resource="needle_steel" />
+                    </PartImage>
+                    <PartImage name="gold" x="0" y="0" width="30" height="286" tintColor="[CONFIGURATION.ink.0]">
+                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
+                        <Image resource="needle_gold" />
+                    </PartImage>
+                    <PartImage name="red" x="0" y="0" width="30" height="286" tintColor="[CONFIGURATION.ink.1]">
+                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
+                        <Image resource="needle_red" />
+                    </PartImage>
+                    <PartImage name="shade" x="0" y="0" width="30" height="286" tintColor="#14110F">
+                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.3" />
+                        <Image resource="needle_shade" />
+                    </PartImage>
+                    <PartImage name="line" x="0" y="0" width="30" height="286" tintColor="#14110F">
+                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
+                        <Image resource="needle_line" />
+                    </PartImage>
+                </Group>
             </BooleanOption>
         </BooleanConfiguration>
     </Scene>
