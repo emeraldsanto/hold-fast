@@ -91,6 +91,7 @@
             <Compare expression="hasWeather">
                 <Group name="weather" x="123" y="70" width="204" height="84">
                     <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0" interpolation="EASE_IN" />
+                    <Launch target="com.google.android.apps.weather" />
                     <Condition>
                         <Expressions>
                             <Expression name="sun"><![CDATA[([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) && [WEATHER.IS_DAY]]]></Expression>
@@ -444,6 +445,7 @@
 
         <Group name="ribbon" x="130" y="296" width="190" height="84">
             <Variant mode="AMBIENT" target="alpha" value="0" duration="1.0" interpolation="EASE_IN" />
+            <Launch target="CALENDAR" />
             <PartImage x="0" y="0" width="190" height="84" tintColor="[CONFIGURATION.paper.2]">
                 <Image resource="ribbon_paper" />
             </PartImage>

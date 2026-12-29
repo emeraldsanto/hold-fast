@@ -28,7 +28,7 @@ Pick a paper and an ink separately, for nine combinations.
 
 ## Weather
 
-The current temperature sits under the star, next to one of ten drawings. Both come from the watch's own weather, so there's nothing to set up. If the watch has no weather data, the space stays empty.
+The current temperature sits under the star, next to one of ten drawings. Both come from the watch's own weather, so there's nothing to set up. If the watch has no weather data, the space stays empty. Tap it to open the Pixel Weather app.
 
 | <img src="art/weather_sun.svg" width="72" alt="A sun with alternating gold and red rays"> | <img src="art/weather_moon.svg" width="72" alt="A gold crescent moon and a small red star"> | <img src="art/weather_sun_cloud.svg" width="72" alt="A sun behind a cloud"> | <img src="art/weather_moon_cloud.svg" width="72" alt="A crescent moon behind a cloud"> | <img src="art/weather_cloud.svg" width="72" alt="A shaded cloud"> |
 | :---: | :---: | :---: | :---: | :---: |
@@ -42,7 +42,7 @@ The current temperature sits under the star, next to one of ten drawings. Both c
 
 <img src="art/ribbon.svg" width="190" alt="A curled paper ribbon with red ends">
 
-The ribbon above 6 o’clock shows the weekday and the day of the month.
+The ribbon above 6 o’clock shows the weekday and the day of the month. Tap it to open your calendar.
 
 ## Complications
 

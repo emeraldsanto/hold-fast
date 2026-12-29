@@ -11,8 +11,8 @@ android {
         applicationId = "fyi.yan.holdfast"
         minSdk = 36
         targetSdk = 36
-        versionCode = 9
-        versionName = "0.8.0"
+        versionCode = 10
+        versionName = "0.8.1"
     }
 
     buildTypes {
