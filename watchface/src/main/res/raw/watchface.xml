@@ -795,6 +795,38 @@
             </BooleanOption>
         </BooleanConfiguration>
 
+        <BooleanConfiguration id="needle">
+            <BooleanOption id="TRUE">
+                <Group name="needle" x="210" y="20" width="30" height="286" pivotX="0.5" pivotY="0.716783">
+                    <Transform target="angle" value="[SECOND] * 6" />
+                    <PartImage name="paper" x="0" y="0" width="30" height="286" tintColor="[CONFIGURATION.paper.2]">
+                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
+                        <Image resource="needle_paper" />
+                    </PartImage>
+                    <PartImage name="steel" x="0" y="0" width="30" height="286" tintColor="[CONFIGURATION.ink.3]">
+                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
+                        <Image resource="needle_steel" />
+                    </PartImage>
+                    <PartImage name="gold" x="0" y="0" width="30" height="286" tintColor="[CONFIGURATION.ink.0]">
+                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
+                        <Image resource="needle_gold" />
+                    </PartImage>
+                    <PartImage name="red" x="0" y="0" width="30" height="286" tintColor="[CONFIGURATION.ink.1]">
+                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
+                        <Image resource="needle_red" />
+                    </PartImage>
+                    <PartImage name="shade" x="0" y="0" width="30" height="286" tintColor="#14110F">
+                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.3" />
+                        <Image resource="needle_shade" />
+                    </PartImage>
+                    <PartImage name="line" x="0" y="0" width="30" height="286" tintColor="#14110F">
+                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
+                        <Image resource="needle_line" />
+                    </PartImage>
+                </Group>
+            </BooleanOption>
+        </BooleanConfiguration>
+
         <Group name="nail" x="199" y="32" width="52" height="268" pivotX="0.5" pivotY="0.720149">
             <Transform target="angle" value="[MINUTE] * 6" />
             <PartImage name="occluder" x="0" y="0" width="52" height="268" alpha="0" tintColor="#000000">
@@ -866,37 +898,5 @@
                 <Image resource="dagger_line" />
             </PartImage>
         </Group>
-
-        <BooleanConfiguration id="needle">
-            <BooleanOption id="TRUE">
-                <Group name="needle" x="210" y="20" width="30" height="286" pivotX="0.5" pivotY="0.716783">
-                    <Transform target="angle" value="[SECOND] * 6" />
-                    <PartImage name="paper" x="0" y="0" width="30" height="286" tintColor="[CONFIGURATION.paper.2]">
-                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
-                        <Image resource="needle_paper" />
-                    </PartImage>
-                    <PartImage name="steel" x="0" y="0" width="30" height="286" tintColor="[CONFIGURATION.ink.3]">
-                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
-                        <Image resource="needle_steel" />
-                    </PartImage>
-                    <PartImage name="gold" x="0" y="0" width="30" height="286" tintColor="[CONFIGURATION.ink.0]">
-                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
-                        <Image resource="needle_gold" />
-                    </PartImage>
-                    <PartImage name="red" x="0" y="0" width="30" height="286" tintColor="[CONFIGURATION.ink.1]">
-                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" />
-                        <Image resource="needle_red" />
-                    </PartImage>
-                    <PartImage name="shade" x="0" y="0" width="30" height="286" tintColor="#14110F">
-                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.3" />
-                        <Image resource="needle_shade" />
-                    </PartImage>
-                    <PartImage name="line" x="0" y="0" width="30" height="286" tintColor="#14110F">
-                        <Variant mode="AMBIENT" target="alpha" value="0" duration="0.3" startOffset="0.0" />
-                        <Image resource="needle_line" />
-                    </PartImage>
-                </Group>
-            </BooleanOption>
-        </BooleanConfiguration>
     </Scene>
 </WatchFace>
