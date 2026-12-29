@@ -4,7 +4,7 @@ An American traditional tattoo watch face for Wear OS. A dagger points to the ho
 
 <img src="docs/flash.png" width="320" alt="The watch face at 10:08 on tea-stained paper, with a dagger, a nail and a needle for hands, a partly cloudy drawing at the top and a ribbon reading Mon 28 at the bottom">
 
-It needs Wear OS 6 or newer and is designed for the Pixel Watch 2.
+It needs Wear OS 7 or newer and is designed for the Pixel Watch 2.
 
 ## The hands
 
@@ -66,7 +66,7 @@ Only the linework stays lit, which keeps most of the screen black. When you rais
 
 ## Install
 
-You need [mise](https://mise.jdx.dev), `adb` and the Android SDK with platform 36. Set `ANDROID_HOME` to the SDK's location.
+You need [mise](https://mise.jdx.dev), `adb` and the Android SDK with platform 37.0. Set `ANDROID_HOME` to the SDK's location.
 
 1. On the watch, turn on developer options and wireless debugging.
 2. Pair with `adb pair <ip>:<pairing-port>`.

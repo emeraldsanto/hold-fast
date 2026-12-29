@@ -11,6 +11,6 @@
             android:value="true" />
         <property
             android:name="com.google.wear.watchface.format.version"
-            android:value="4" />
+            android:value="5" />
     </application>
 </manifest>
