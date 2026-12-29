@@ -5,14 +5,14 @@ plugins {
 android {
     enableKotlin = false
     namespace = "fyi.yan.holdfast"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "fyi.yan.holdfast"
-        minSdk = 36
-        targetSdk = 36
-        versionCode = 11
-        versionName = "0.8.2"
+        minSdk = 37
+        targetSdk = 37
+        versionCode = 12
+        versionName = "0.9.0"
     }
 
     buildTypes {
